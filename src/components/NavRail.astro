@@ -19,32 +19,32 @@ import { SECTIONS } from '../data/categories';
 
 <style>
   .menu {
-    position: fixed; z-index: 7;
-    left: calc(var(--edge) - 14px); top: 47%; transform: translateY(-50%);
+    position: fixed; z-index: var(--z-rail);
+    left: calc(var(--edge) - var(--space-14)); top: 47%; transform: translateY(-50%);
   }
-  .menu ul { display: flex; flex-direction: column; gap: 2px; }
+  .menu ul { display: flex; flex-direction: column; gap: 2px; /* optical nudge between items */ }
   .menu li { position: relative; }
   .menu a {
-    position: relative; display: block; padding: 9px 30px 9px 14px;
-    font-weight: 500; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase;
+    position: relative; display: block; padding: var(--space-8) calc(var(--space-22) + var(--space-8)) var(--space-8) var(--space-14);
+    font-weight: 500; font-size: var(--text-15); letter-spacing: var(--track-caption); text-transform: uppercase;
     line-height: normal; color: var(--muted-stronger); white-space: nowrap;
-    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6);
-    transition: color 0.22s ease, padding-left 0.22s ease;
+    text-shadow: 0 1px 12px color-mix(in srgb, var(--fx-shadow) 60%, transparent);
+    transition: color var(--dur-fast) ease, padding-left var(--dur-fast) ease;
   }
   .menu a::before {
     content: ''; position: absolute; inset: 0; z-index: -1;
-    background: linear-gradient(90deg, rgba(92,194,242,0.32) 0%, rgba(47,127,193,0.14) 50%, transparent 90%);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 32%, transparent) 0%, color-mix(in srgb, var(--accent-2) 14%, transparent) 50%, transparent 90%);
     opacity: 0; transform: scaleX(0.96); transform-origin: left center;
-    transition: opacity 0.22s ease, transform 0.22s ease;
+    transition: opacity var(--dur-fast) ease, transform var(--dur-fast) ease;
   }
   .menu a::after {
     content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
-    width: 2px; height: 0; background: var(--accent); box-shadow: 0 0 10px rgba(92,194,242,0.6);
-    transition: height 0.24s var(--ease-io);
+    width: 2px; height: 0; background: var(--accent); box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 60%, transparent);
+    transition: height var(--dur-fast) var(--ease-io);
   }
   .menu a:hover, .menu .active a { color: var(--paper); }
   .menu a:hover::before { opacity: 0.55; transform: scaleX(1); }
-  .menu .active a { padding-left: 22px; }
+  .menu .active a { padding-left: var(--space-22); }
   .menu .active a::before { opacity: 1; transform: scaleX(1); }
   .menu .active a::after { height: 22px; }
 
@@ -52,27 +52,27 @@ import { SECTIONS } from '../data/categories';
 
   @media (max-width: 820px) {
     .burger {
-      position: fixed; z-index: 32; top: calc(var(--brand-top) - 10px); right: calc(var(--edge) - 10px);
-      display: flex; flex-direction: column; justify-content: center; gap: 4px;
-      width: 44px; height: 44px; padding: 12px;
+      position: fixed; z-index: var(--z-burger); top: calc(var(--brand-top) - 10px); right: calc(var(--edge) - 10px);
+      display: flex; flex-direction: column; justify-content: center; gap: var(--space-4);
+      width: 44px; height: 44px; /* touch target */ padding: var(--space-12);
     }
     :global(body.scrolled) .burger { top: 6px; }
-    .burger span { display: block; height: 1.5px; background: var(--accent); transition: transform 0.25s ease, opacity 0.2s ease; }
+    .burger span { display: block; height: 1.5px; background: var(--accent); transition: transform var(--dur-fast) ease, opacity var(--dur-fast) ease; }
     .burger[aria-expanded='true'] span:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
     .burger[aria-expanded='true'] span:nth-child(2) { opacity: 0; }
     .burger[aria-expanded='true'] span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
 
     /* Full-screen overlay */
     .menu {
-      inset: 0; z-index: 30; transform: none;
+      inset: 0; z-index: var(--z-overlay); transform: none;
       display: flex; align-items: center; justify-content: center;
-      background: rgba(4, 11, 28, 0.96); backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--hud-dark) 96%, transparent); backdrop-filter: blur(12px);
       opacity: 0; visibility: hidden;
-      transition: opacity 0.2s ease, visibility 0s 0.2s;
+      transition: opacity var(--dur-fast) ease, visibility 0s var(--dur-fast);
     }
-    .menu.open { opacity: 1; visibility: visible; transition: opacity 0.2s ease; }
-    .menu a { font-size: 15px; padding: 14px 24px; text-align: center; }
-    .menu .active a { padding-left: 24px; color: var(--accent); }
+    .menu.open { opacity: 1; visibility: visible; transition: opacity var(--dur-fast) ease; }
+    .menu a { font-size: var(--text-15); padding: var(--space-14) var(--space-22); text-align: center; }
+    .menu .active a { padding-left: var(--space-22); color: var(--accent); }
     .menu a::before, .menu a::after { display: none; }
   }
 </style>

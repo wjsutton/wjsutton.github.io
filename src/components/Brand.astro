@@ -5,31 +5,31 @@
 
 <style>
   .brand {
-    position: fixed; z-index: 31;
+    position: fixed; z-index: var(--z-brand);
     top: var(--brand-top); left: var(--edge);
     width: max-content;
-    display: flex; flex-direction: column; gap: 9px;
+    display: flex; flex-direction: column; gap: var(--space-8);
   }
   .name {
-    font-size: clamp(24px, 2.5vw, 38px); line-height: 0.95;
+    font-size: clamp(24px, 2.5vw, 38px); /* fluid display size */ line-height: 0.95;
     text-transform: uppercase; letter-spacing: 0.06em;
-    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6);
+    text-shadow: 0 2px 24px color-mix(in srgb, var(--fx-shadow) 60%, transparent);
   }
   .sub {
-    font-family: var(--font-label); font-size: 12px; font-weight: 500;
+    font-family: var(--font-label); font-size: var(--text-12); font-weight: 500;
     line-height: 1.6; letter-spacing: 0.04em; text-transform: uppercase;
     white-space: nowrap; color: var(--muted-stronger);
-    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.7);
+    text-shadow: 0 1px 12px color-mix(in srgb, var(--fx-shadow) 70%, transparent);
   }
   @media (max-width: 820px) {
     .brand {
       top: 0; left: 0; right: 0; width: auto;
-      padding: var(--brand-top) var(--edge) 18px;
-      background: linear-gradient(180deg, rgba(4, 11, 28, 0.92) 60%, rgba(4, 11, 28, 0));
-      transition: padding 0.25s ease;
+      padding: var(--brand-top) var(--edge) var(--space-16);
+      background: linear-gradient(180deg, var(--scrim-strong) 60%, transparent);
+      transition: padding var(--dur-fast) ease;
     }
     /* Once scrolled, collapse to a slim bar: name only. */
-    :global(body.scrolled) .brand { padding-top: 16px; padding-bottom: 14px; background: rgba(4, 11, 28, 0.92); }
+    :global(body.scrolled) .brand { padding-top: var(--space-16); padding-bottom: var(--space-14); background: var(--scrim-strong); }
     :global(body.scrolled) .sub { display: none; }
   }
 </style>
@@ -49,7 +49,7 @@
     sub.style.fontSize = '';
     const max = width(name);
     let fs = parseFloat(getComputedStyle(sub).fontSize);
-    while (width(sub) > max && fs > 7) {
+    while (width(sub) > max && fs > 10) { /* 10px: the design system's minimum text size */
       fs -= 0.25;
       sub.style.fontSize = fs + 'px';
     }

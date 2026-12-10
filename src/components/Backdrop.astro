@@ -61,12 +61,12 @@ SECTIONS.forEach((s, i) => photos.set(s.backdrop, [...(photos.get(s.backdrop) ??
 </script>
 
 <style>
-  .backdrop { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: var(--hud-card); }
+  .backdrop { position: fixed; inset: 0; z-index: var(--z-backdrop); overflow: hidden; pointer-events: none; background: var(--hud-mid); }
   .bd-img {
     position: absolute; inset: -3%; width: 106%; height: 106%; max-width: none;
     object-fit: cover;
     filter: saturate(0.64) brightness(0.84) contrast(1.05);
-    opacity: 0; transition: opacity 0.8s ease;
+    opacity: 0; transition: opacity var(--dur-xslow) ease;
   }
   .bd-img.is-active {
     opacity: 1;
@@ -78,21 +78,22 @@ SECTIONS.forEach((s, i) => photos.set(s.backdrop, [...(photos.get(s.backdrop) ??
     to { transform: scale(1.12) translate(-1.4%, -1.1%); }
   }
   .bd-grade, .bd-leftscrim, .bd-vignette, .bd-scanlines { position: absolute; inset: 0; }
-  .bd-leftscrim { background: linear-gradient(90deg, rgba(4,14,36,0.82) 0%, rgba(4,14,36,0.52) 18%, rgba(4,14,36,0.18) 34%, transparent 48%); }
+  /* Gradient, vignette and scanline values below are effect values, tuned by eye; they stay literal alphas of token colours. */
+  .bd-leftscrim { background: linear-gradient(90deg, color-mix(in srgb, var(--hud-dark) 82%, transparent) 0%, color-mix(in srgb, var(--hud-dark) 52%, transparent) 18%, color-mix(in srgb, var(--hud-dark) 18%, transparent) 34%, transparent 48%); }
   .bd-grade {
     background:
-      radial-gradient(92% 72% at 50% 22%, rgba(92,194,242,0.10), transparent 55%),
-      radial-gradient(70% 60% at 16% 30%, rgba(47,127,193,0.10), transparent 60%),
-      linear-gradient(180deg, rgba(3,9,24,0.58) 0%, rgba(3,9,24,0.16) 24%, rgba(3,9,24,0.20) 58%, rgba(2,7,20,0.70) 100%);
+      radial-gradient(92% 72% at 50% 22%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 55%),
+      radial-gradient(70% 60% at 16% 30%, color-mix(in srgb, var(--accent-2) 10%, transparent), transparent 60%),
+      linear-gradient(180deg, color-mix(in srgb, var(--hud-dark) 58%, transparent) 0%, color-mix(in srgb, var(--hud-dark) 16%, transparent) 24%, color-mix(in srgb, var(--hud-dark) 20%, transparent) 58%, color-mix(in srgb, var(--hud-dark) 70%, transparent) 100%);
   }
   .bd-vignette {
     background:
-      radial-gradient(ellipse 86% 76% at 50% 46%, transparent 46%, rgba(0,0,0,0.5) 94%),
-      linear-gradient(180deg, rgba(0,0,0,0.30) 0%, rgba(0,0,0,0.04) 24%, rgba(0,0,0,0.04) 70%, rgba(0,0,0,0.42) 100%);
+      radial-gradient(ellipse 86% 76% at 50% 46%, transparent 46%, color-mix(in srgb, var(--fx-shadow) 50%, transparent) 94%),
+      linear-gradient(180deg, color-mix(in srgb, var(--fx-shadow) 30%, transparent) 0%, color-mix(in srgb, var(--fx-shadow) 4%, transparent) 24%, color-mix(in srgb, var(--fx-shadow) 4%, transparent) 70%, color-mix(in srgb, var(--fx-shadow) 42%, transparent) 100%);
   }
   .bd-scanlines {
     opacity: 0.12; mix-blend-mode: overlay;
-    background: repeating-linear-gradient(0deg, transparent 0px, transparent 2px, rgba(255,255,255,0.04) 3px, transparent 4px);
+    background: repeating-linear-gradient(0deg, transparent 0px, transparent 2px, color-mix(in srgb, var(--fx-light) 4%, transparent) 3px, transparent 4px);
   }
   .bd-video.is-active { animation: none; transform: none; inset: 0; width: 100%; height: 100%; }
 

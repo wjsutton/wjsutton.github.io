@@ -1,46 +1,115 @@
-/* Design tokens. One source for colour, type, spacing and layout.
+/* Design tokens: the "Will Sutton" design system. One source for colour, type,
+   spacing, motion, layering and layout. Change a value here and it changes
+   everywhere, including the D3 Gantt (gantt.ts reads --accent and --peri at
+   draw time). The browser theme-color in layouts/Base.astro mirrors --hud-dark.
+
    Breakpoints (CSS can't read custom properties in @media, so use these literals):
+     1100px rail narrows; HubCard and thumbnail badges hidden
      820px  mobile: hamburger, scroll feed, ratio 1.25
-     1100px rail narrows
-     640px  Gantt compact layout */
+     640px  Gantt compact layout
+     520px  phones: content hub drops to 2 columns */
 
 :root {
-  /* colour */
-  --hud-dark: #040b1c;
-  --hud-mid: #0a1a38;
-  --hud-card: #081430;
-  --paper: #faf7f2;
-  --muted-stronger: rgba(250, 247, 242, 0.72);
-  --muted: rgba(250, 247, 242, 0.55);
-  --accent: #5cc2f2;
-  --accent-2: #2f7fc1;
-  --peri: #a9b6e6;
-  --frame: rgba(169, 182, 230, 0.55);
-  --frame-hi: #d6e4ff;
-  --rule: rgba(92, 194, 242, 0.18);
-  --rule-strong: rgba(92, 194, 242, 0.35);
+  /* ---- colour: six core colours plus the alternative blue ---- */
+  --hud-dark: #001122;  /* page background; keep theme-color in Base.astro in step */
+  --hud-mid: #001133;   /* raised surfaces: media wells, placeholders */
+  --paper: #ffffee;     /* text */
+  --accent: #55bbee;    /* primary blue */
+  --peri: #aabbee;      /* secondary: education, badges */
+  --frame-hi: #ddddff;  /* active frame */
+  --accent-2: #2f7fc1;  /* alternative blue: 4.47:1 on --hud-dark, so gradients,
+                           tints and text 24px or larger only */
 
-  /* type */
+  /* tints, derived so they follow the base colours */
+  --muted-stronger: color-mix(in srgb, var(--paper) 72%, transparent);
+  --muted: color-mix(in srgb, var(--paper) 55%, transparent);
+  --frame: color-mix(in srgb, var(--peri) 55%, transparent);
+  --rule-strong: color-mix(in srgb, var(--accent) 35%, transparent);
+
+  /* scrims: --hud-dark at fixed strengths, for overlays on imagery */
+  --scrim-strong: color-mix(in srgb, var(--hud-dark) 92%, transparent);
+  --scrim: color-mix(in srgb, var(--hud-dark) 70%, transparent);
+  --scrim-soft: color-mix(in srgb, var(--hud-dark) 40%, transparent);
+
+  /* effects: deliberately outside the palette (shadows, vignettes, scanlines) */
+  --fx-shadow: #000;
+  --fx-light: #fff;
+
+  /* ---- type ---- */
   --font-body: 'Saira', system-ui, sans-serif;
   --font-label: 'Saira Semi Condensed', system-ui, sans-serif;
 
-  /* modular scale, ratio 1.5 from body copy (Craig Abbott) */
+  /* fixed text sizes; 10px is the floor, nothing renders smaller */
+  --text-10: 10px;
+  --text-11: 11px;
+  --text-12: 12px;
+  --text-15: 15px;
+  --text-17: 17px;
+
+  /* modular scale, ratio 1.5 from body copy (Craig Abbott); used by the
+     heading styles .t-display, .t-h1, .t-h2, .t-lead, .t-item in global.css */
   --ratio: 1.5;
-  --s0: 1.0625rem; /* 17px body */
+  --s0: 1.0625rem; /* 17px body; 15px under 820px */
   --s1: calc(var(--s0) * var(--ratio));
   --s2: calc(var(--s1) * var(--ratio));
   --s3: calc(var(--s2) * var(--ratio));
   --s-1: calc(var(--s0) / var(--ratio));
-  --s-2: calc(var(--s-1) / var(--ratio));
   --s-half: calc(var(--s0) * sqrt(var(--ratio)));
 
-  /* layout */
+  /* line heights, tied to the text styles */
+  --lh-display: 1;
+  --lh-h1: 1.1;
+  --lh-h2: 1.2;   /* also item-title */
+  --lh-caption: 1.3;
+  --lh-lead: 1.35;
+  --lh-body: 1.5;
+
+  /* label tracking: the three uppercase label styles, plus nav and caption */
+  --track-label: 0.22em;
+  --track-action: 0.2em;
+  --track-badge: 0.16em;
+  --track-caption: 0.08em; /* nav items and media captions */
+
+  /* ---- spacing (component level) ---- */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-16: 16px;
+  --space-22: 22px;
+  --cut: 14px; /* clipped top-right corner on cards and media */
+
+  /* ---- layout (page level, fluid) ---- */
   --edge: clamp(24px, 3.6vw, 56px);
   --rail: clamp(244px, 21vw, 348px);
   --brand-top: clamp(28px, 4.2vh, 42px);
-  --cut: 14px; /* clipped top-right corner on cards and media */
+  --gutter: clamp(20px, 3vw, 48px);            /* intro text | photo */
+  --section-top: clamp(96px, 12vh, 140px);     /* desktop section padding */
+  --section-bottom: clamp(84px, 10vh, 116px);
+  --layout-40: 40px;   /* mobile section padding (Showcase) */
+  --layout-48: 48px;   /* mobile section padding (Welcome intro), search height */
+  --layout-56: 56px;   /* mobile section padding (Welcome, Connect) */
+  --layout-80: 80px;   /* page foot (content hub) */
+  --layout-100: 100px; /* mobile Connect foot, clears the browser bar */
+
+  /* ---- motion ---- */
+  --dur-fast: 0.2s;   /* hover colour, small state changes */
+  --dur-base: 0.3s;   /* expand, frame, captions */
+  --dur-slow: 0.5s;   /* section and screen transitions, entrances */
+  --dur-xslow: 0.8s;  /* backdrop cross-fade, Gantt bars */
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-io: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-screen: cubic-bezier(0.6, 0, 0.4, 1); /* home -> content hub page swap */
+
+  /* ---- layers (page level; small 1-4 values inside a component stay local) ---- */
+  --z-backdrop: 0;
+  --z-content: 5;
+  --z-rail: 7;
+  --z-raised: 10;  /* expanded hub card */
+  --z-sticky: 20;  /* hub search and filters */
+  --z-overlay: 30; /* mobile menu */
+  --z-brand: 31;
+  --z-burger: 32;
 }
 
 @media (max-width: 1100px) {

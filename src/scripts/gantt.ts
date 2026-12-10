@@ -2,7 +2,6 @@
 import { select, scaleTime, axisBottom, timeYear, timeFormat, max } from 'd3';
 import { computeRows, firstOfMonth, fmtMonth, summary, ym, yearsLabel, START, type ComputedRow } from '../data/career';
 
-const COLOR = { work: '#5CC2F2', edu: '#A9B6E6' };
 const NOW = firstOfMonth();
 const rows = computeRows(NOW);
 
@@ -33,7 +32,7 @@ function drawList() {
       return li.appendChild(el);
     };
     if (r.group && !continues) add('p', 'g-org g-org-group', r.org);
-    add('p', 'g-when', `${fmtMonth(start)} – ${open ? 'Present' : fmtMonth(r.end)}`);
+    add('p', 'g-when label label--action', `${fmtMonth(start)} – ${open ? 'Present' : fmtMonth(r.end)}`);
     add('p', 'g-title', r.title);
     if (r.org && !r.group) add('p', 'g-org', r.org);
     const dur = add('p', 'g-dur', '');
@@ -52,6 +51,9 @@ function drawList() {
 }
 
 function draw() {
+  // Colours come from tokens.css at draw time, so the chart follows the design tokens.
+  const css = getComputedStyle(document.documentElement);
+  const COLOR = { work: css.getPropertyValue('--accent').trim(), edu: css.getPropertyValue('--peri').trim() };
   select(host).select('svg').remove();
   host.querySelectorAll('.g-list, .g-key').forEach((e) => e.remove());
   const W = host.clientWidth;
