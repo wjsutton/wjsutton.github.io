@@ -1,0 +1,242 @@
+/* GENERATED from design-system/tokens.json by scripts/build-tokens.mjs. Do not edit by hand.
+ * Design system: Will Sutton (version 1)
+ *
+ * Breakpoints (use as literals in @media):
+ *   bp-wide    1100px  At and below: the rail narrows, badges hide on hub cards.
+ *   bp-mobile  820px   At and below: hamburger menu, swipe feed, scale ratio 1.25, body 15px.
+ *   bp-chart   640px   At and below: the Gantt becomes a vertical list.
+ *   bp-phone   520px   At and below: the hub grid drops to two columns.
+ */
+
+:root {
+  /* ---- colour ---- */
+  --hud-dark: #001122; /* Page background and the ground behind every card and media box. The site is dark-only. */
+  --hud-mid: #001133; /* Raised panels and card backs (the code's hud-mid and hud-card). Barely lifts off hud-dark, so a panel always t… */
+  --paper: #ffffee; /* Headings, names, active nav and emphasised text on hud-dark (18:1). */
+  --muted-stronger: rgba(255, 255, 238, 0.72); /* Default body copy, inactive nav and the tagline: paper at 72% (about 10:1 on hud-dark). */
+  --muted: rgba(255, 255, 238, 0.55); /* Secondary meta only: paper at 55% (about 5.6:1). Not for long passages. */
+  --accent: #55bbee; /* Signal blue: tags, the active-nav bar, link underlines, list markers, focus ring, link hover text (8.8:1 on hu… */
+  --accent-2: #2f7fc1; /* Alternative blue: the deeper end of the nav hover wash and the backdrop colour grade, usually as a tint or gra… */
+  --peri: #aabbee; /* Periwinkle: source of the card frame colour; secondary emphasis on hud-dark (10:1). */
+  --frame-hi: #ddddff; /* Frame border on hover and focus; brightest blue-white for HUD outlines. */
+  --frame: rgba(170, 187, 238, 0.55); /* Default 1px border of every card and media frame: peri at 55%. */
+  --rule: rgba(85, 187, 238, 0.18); /* Faint divider lines and the 18% glow step of the alpha ramp: accent at 18%. Decorative only. */
+  --rule-strong: rgba(85, 187, 238, 0.35); /* Stronger dividers and gantt gridlines: accent at 35%. Decorative only. */
+  --wash: rgba(85, 187, 238, 0.08); /* Alpha ramp 8%: accent wash behind hovered tiles and the More tile. */
+  --glow: rgba(85, 187, 238, 0.18); /* Alpha ramp 18%: the inner glow of an active frame (part of shadow frame-glow). */
+  --glow-ring: rgba(221, 221, 255, 0.25); /* The 1px inner ring of an active frame: frame-hi at 25% (part of shadow frame-glow). */
+  --scrim-soft: rgba(0, 17, 34, 0.4); /* Scrim, set by eye: light veil over backdrops where no text sits, and the far end of section gradients. */
+  --scrim: rgba(0, 17, 34, 0.7); /* Scrim, set by eye: the minimum under any text over a photo or video, and caption fades. */
+  --scrim-strong: rgba(0, 17, 34, 0.92); /* Scrim, set by eye: the near edge of section gradients, the mobile brand bar and the menu overlay. */
+  --chart-grid: rgba(255, 255, 238, 0.08); /* Chart gridlines: paper at 8%. Reference lines use rule-strong. */
+  --series-1: var(--accent); /* Chart series 1 (sky). 8.8:1 on hud-dark. */
+  --series-2: #eebb55; /* Chart series 2 (amber). 10.8:1. The default partner for series-1 in two-series charts: they differ for every t… */
+  --series-3: #ee7766; /* Chart series 3 (coral). 6.8:1. */
+  --series-4: #55ddaa; /* Chart series 4 (mint). 11.2:1. */
+  --series-5: var(--peri); /* Chart series 5 (periwinkle). 10:1. Never pair with series-1 alone: the two are hard to tell apart with protano… */
+  --series-6: #33bbaa; /* Chart series 6 (teal). 8:1. Use six series at most; label lines directly where possible. */
+  --viz-highlight: var(--series-2); /* The one thing the viz is about: the highlighted mark, the named case, the answer. Amber, 10.8:1. One highlight… */
+  --viz-context: rgba(170, 187, 238, 0.55); /* Every other mark when something is highlighted: peri at 55% (about 3.6:1), so context stays readable but reced… */
+  --seq-1: #1d4a70; /* Sequential step 1 of 7 (low to high), 2.1:1 on hud-dark. Interpolated in OKLab from deep blue through accent t… */
+  --seq-2: #2e6e98; /* Sequential step 2 of 7 (low to high), 3.4:1 on hud-dark. Interpolated in OKLab from deep blue through accent t… */
+  --seq-3: #4193c2; /* Sequential step 3 of 7 (low to high), 5.6:1 on hud-dark. Interpolated in OKLab from deep blue through accent t… */
+  --seq-4: #55bbee; /* Sequential step 4 of 7 (low to high), 8.8:1 on hud-dark. Interpolated in OKLab from deep blue through accent t… */
+  --seq-5: #8ac7f4; /* Sequential step 5 of 7 (low to high), 10.5:1 on hud-dark. Interpolated in OKLab from deep blue through accent … */
+  --seq-6: #b5d2fa; /* Sequential step 6 of 7 (low to high), 12.3:1 on hud-dark. Interpolated in OKLab from deep blue through accent … */
+  --seq-7: #ddddff; /* Sequential step 7 of 7 (low to high), 14.4:1 on hud-dark. Interpolated in OKLab from deep blue through accent … */
+  --div-1: #eebb55; /* Strong negative end (amber), step 1 of 7, 10.8:1 on hud-dark. Amber and sky stay apart for every type of colou… */
+  --div-2: #ae935e; /* Diverging step, step 2 of 7, 6.5:1 on hud-dark. Amber and sky stay apart for every type of colour vision. */
+  --div-3: #726c5e; /* Diverging step, step 3 of 7, 3.6:1 on hud-dark. Amber and sky stay apart for every type of colour vision. */
+  --div-4: #3a4656; /* Neutral midpoint: dim slate so zero sinks into the ground, step 4 of 7, 2.0:1 on hud-dark. Amber and sky stay … */
+  --div-5: #466b86; /* Diverging step, step 5 of 7, 3.4:1 on hud-dark. Amber and sky stay apart for every type of colour vision. */
+  --div-6: #4f92b8; /* Diverging step, step 6 of 7, 5.6:1 on hud-dark. Amber and sky stay apart for every type of colour vision. */
+  --div-7: #55bbee; /* Strong positive end (sky), step 7 of 7, 8.8:1 on hud-dark. Amber and sky stay apart for every type of colour v… */
+  --light-ground: #fbfaf5; /* Light-ground vizzes: the background, a soft warm off-white (toned down from paper). Use for pieces that need a… */
+  --light-panel: #eeeeea; /* Light-ground vizzes: panels and the narrative rail when it needs separating (ink at 5% on paper). */
+  --light-ink: var(--hud-dark); /* Light-ground vizzes: titles, big numbers, annotation headings (18.2:1). */
+  --light-text: rgba(0, 17, 34, 0.72); /* Light-ground vizzes: body text, ledes, labels (7.7:1). */
+  --light-text-soft: rgba(0, 17, 34, 0.6); /* Light-ground vizzes: axes, credit line, instructions (5.0:1). Nothing lighter for text. */
+  --light-grid: rgba(0, 17, 34, 0.1); /* Light-ground vizzes: gridlines. */
+  --light-rule: rgba(0, 17, 34, 0.25); /* Light-ground vizzes: dividers and reference lines. */
+  --light-series-1: #2f7fc1; /* Light-ground series 1: Sky (the same colour as accent-2), 4.1:1. Same hue order as the dark series. */
+  --light-series-2: #a86b00; /* Light-ground series 2: Amber, 4.2:1. Same hue order as the dark series. */
+  --light-series-3: #b23a2f; /* Light-ground series 3: Coral, 5.7:1. Same hue order as the dark series. */
+  --light-series-4: #1f9a6a; /* Light-ground series 4: Mint, 3.4:1. Same hue order as the dark series. */
+  --light-series-5: #5a69b0; /* Light-ground series 5: Periwinkle, 4.9:1. Never pair with light-series-1 alone. Same hue order as the dark ser… */
+  --light-series-6: #0e7c74; /* Light-ground series 6: Teal, 4.8:1. Same hue order as the dark series. */
+  --light-highlight: var(--light-series-2); /* Light-ground vizzes: the highlighted mark (amber, 4.2:1). One per view. */
+  --light-context: rgba(0, 17, 34, 0.35); /* Light-ground vizzes: every other mark when something is highlighted: ink at 35% (about 2.3:1), a quiet grey. */
+  --light-seq-1: #d7dbfe; /* Light-ground sequential step 1 of 7 (low to high), 1.3:1 on light-ground. Evenly spaced in OKLab lightness fro… */
+  --light-seq-2: #79c3f2; /* Light-ground sequential step 2 of 7 (low to high), 1.8:1 on light-ground. Evenly spaced in OKLab lightness fro… */
+  --light-seq-3: #48a0d1; /* Light-ground sequential step 3 of 7 (low to high), 2.8:1 on light-ground. Evenly spaced in OKLab lightness fro… */
+  --light-seq-4: #357ca8; /* Light-ground sequential step 4 of 7 (low to high), 4.4:1 on light-ground. Evenly spaced in OKLab lightness fro… */
+  --light-seq-5: #245980; /* Light-ground sequential step 5 of 7 (low to high), 7.1:1 on light-ground. Evenly spaced in OKLab lightness fro… */
+  --light-seq-6: #11385d; /* Light-ground sequential step 6 of 7 (low to high), 11.5:1 on light-ground. Evenly spaced in OKLab lightness fr… */
+  --light-seq-7: #01193c; /* Light-ground sequential step 7 of 7 (low to high), 16.7:1 on light-ground. Evenly spaced in OKLab lightness fr… */
+  --light-div-1: #a86b00; /* Strong negative end (amber), light-ground step 1 of 7, 4.2:1 on light-ground. The two ends have equal lightnes… */
+  --light-div-2: #be935f; /* Diverging step, light-ground step 2 of 7, 2.7:1 on light-ground. The two ends have equal lightness. */
+  --light-div-3: #d2bb9e; /* Diverging step, light-ground step 3 of 7, 1.8:1 on light-ground. The two ends have equal lightness. */
+  --light-div-4: #e5e4dd; /* Neutral midpoint: a pale stone that sinks into the ground, light-ground step 4 of 7, 1.2:1 on light-ground. Th… */
+  --light-div-5: #abc3d6; /* Diverging step, light-ground step 5 of 7, 1.7:1 on light-ground. The two ends have equal lightness. */
+  --light-div-6: #71a1cc; /* Diverging step, light-ground step 6 of 7, 2.6:1 on light-ground. The two ends have equal lightness. */
+  --light-div-7: #2f7fc1; /* Strong positive end (sky), light-ground step 7 of 7, 4.1:1 on light-ground. The two ends have equal lightness. */
+
+  /* ---- spacing ---- */
+  --space-4: 4px; /* Hairline gaps: between burger bars, a nav item's 2px bar and its text. */
+  --space-8: 8px; /* Small stacks and inline gaps: card details, chips, a CTA to its arrow, filter chips. */
+  --space-12: 12px; /* Top padding of card details, the burger's inner padding, gap between badges and between search parts. */
+  --space-14: 14px; /* Inner padding of cards and panels. Deliberately equal to the corner cut, so the padding lines up with the clip… */
+  --space-16: 16px; /* Gaps between cards and grid columns; inline padding of panels. */
+  --space-22: 22px; /* List indent past a marker, active-nav indent, media placeholder padding, caption fade height. */
+  --space-32: 32px; /* Largest component step: NavRail link right padding, mobile card padding, caption fade on large media. */
+
+  /* ---- corner ---- */
+  --cut: 14px; /* Size of the clipped top-right corner on every .frame (cards, media), drawn with clip-path plus a 45° hairline. */
+
+  /* ---- layout ---- */
+  --edge: clamp(24px, 3.6vw, 56px); /* Left and right page edge. */
+  --rail: clamp(244px, 21vw, 348px); /* Nav rail width (clamp(210px, 24vw, 300px) at 1100px and below). */
+  --section-sm: 40px; /* Section padding on phones. */
+  --section-md: 48px; /* Section padding on large phones and tablets. */
+  --section-lg: 56px; /* Section padding on mobile layouts with a hero. */
+  --page-foot: 80px; /* Space under the last block of a page. */
+  --page-foot-lg: 100px; /* Space under the Connect section on mobile. */
+
+  /* ---- duration ---- */
+  --dur-fast: 0.2s; /* Colour and opacity changes on hover and focus. */
+  --dur-base: 0.3s; /* Card expand, frame glow, small moves. */
+  --dur-slow: 0.5s; /* Section swaps and entrances. */
+  --dur-slower: 0.8s; /* Backdrop crossfades and Gantt bars growing. */
+  --stagger: 0.05s; /* Delay between items in a staggered entrance. */
+  --loop-cue: 2.4s; /* The scroll cue bob. Stops under reduced motion. */
+  --loop-backdrop: 40s; /* Ken Burns zoom on backdrops. Stops under reduced motion. */
+
+  /* ---- easing ---- */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1); /* Things arriving: entrances, expands. */
+  --ease-io: cubic-bezier(0.4, 0, 0.2, 1); /* Things moving between two places: nav bar, section slides. */
+  --ease-swap: cubic-bezier(0.6, 0, 0.4, 1); /* Whole-screen swaps (home to content hub). */
+
+  /* ---- layer ---- */
+  --z-backdrop: 0; /* Photo and video backdrop. */
+  --z-content: 5; /* Sections. */
+  --z-rail: 7; /* Nav rail. */
+  --z-raised: 10; /* An expanded card over its neighbours. */
+  --z-sticky: 20; /* Sticky search and filter bar. */
+  --z-overlay: 30; /* Mobile menu overlay. */
+  --z-brand: 31; /* Brand, above the overlay. */
+  --z-burger: 32; /* Menu button, always on top. */
+
+  /* ---- shadow ---- */
+  --frame-glow: inset 0 0 0 1px rgba(221, 221, 255, 0.25), inset 0 0 40px rgba(85, 187, 238, 0.18); /* Active frame: hover, selected, expanded and keyboard focus all use this. */
+  --lift: 0 24px 60px rgba(0, 0, 0, 0.6); /* An expanded card raised over the grid. The only drop shadow. */
+
+  /* ---- target ---- */
+  --target-touch: 44px; /* Minimum tap target on touch layouts (820px and below). */
+  --target-pointer: 32px; /* Minimum target on pointer layouts. */
+
+  /* ---- canvas ---- */
+  --canvas-width: 1300px; /* Fixed desktop dashboard width (Viz of the Day, The Toughest Tour, The FBI's Most Wanted). */
+  --canvas-height: 900px; /* Default desktop height. Long-form stories grow downwards instead. */
+  --canvas-rail: 496px; /* Narrative rail on the left: 1300 / 2.618, the golden-ratio split. */
+  --canvas-margin: 32px; /* Outer margin of the canvas (space-32). */
+  --canvas-phone: 400px; /* Width of the phone layout. */
+
+  /* ---- type ---- */
+  --font-body: "Saira", system-ui, sans-serif;
+  --font-label: "Saira Semi Condensed", system-ui, sans-serif;
+  --type-display-fluid-family: var(--font-body);
+  --type-display-fluid-size: 48px;
+  --type-display-fluid-line: 1.1;
+  --type-display-fluid-weight: 400;
+  --type-display-fluid-tracking: -0.015em;
+  --type-display-family: var(--font-body);
+  --type-display-size: 57.375px;
+  --type-display-line: 1;
+  --type-display-weight: 400;
+  --type-display-tracking: -0.005em;
+  --type-heading-1-family: var(--font-body);
+  --type-heading-1-size: 38.25px;
+  --type-heading-1-line: 1.1;
+  --type-heading-1-weight: 400;
+  --type-heading-1-tracking: -0.005em;
+  --type-heading-2-family: var(--font-body);
+  --type-heading-2-size: 25.5px;
+  --type-heading-2-line: 1.2;
+  --type-heading-2-weight: 400;
+  --type-heading-2-tracking: -0.005em;
+  --type-lead-family: var(--font-body);
+  --type-lead-size: 25.5px;
+  --type-lead-line: 1.35;
+  --type-lead-weight: 400;
+  --type-lead-tracking: 0.01em;
+  --type-item-title-family: var(--font-body);
+  --type-item-title-size: 20.82px;
+  --type-item-title-line: 1.2;
+  --type-item-title-weight: 400;
+  --type-item-title-tracking: -0.005em;
+  --type-body-family: var(--font-body);
+  --type-body-size: 17px;
+  --type-body-line: 1.5;
+  --type-body-weight: 400;
+  --type-body-tracking: 0.01em;
+  --type-form-family: var(--font-body);
+  --type-form-size: 16px;
+  --type-form-line: 1.5;
+  --type-form-weight: 400;
+  --type-form-tracking: 0.01em;
+  --type-brand-name-family: var(--font-body);
+  --type-brand-name-size: 38px;
+  --type-brand-name-line: 0.95;
+  --type-brand-name-weight: 400;
+  --type-brand-name-tracking: 0.06em;
+  --type-nav-family: var(--font-body);
+  --type-nav-size: 15px;
+  --type-nav-line: 18px;
+  --type-nav-weight: 500;
+  --type-nav-tracking: 0.08em;
+  --type-tagline-family: var(--font-label);
+  --type-tagline-size: 12px;
+  --type-tagline-line: 1.6;
+  --type-tagline-weight: 500;
+  --type-tagline-tracking: 0.04em;
+  --type-caption-family: var(--font-body);
+  --type-caption-size: 11px;
+  --type-caption-line: 1.3;
+  --type-caption-weight: 500;
+  --type-caption-tracking: 0.08em;
+  --type-label-family: var(--font-label);
+  --type-label-size: 10px;
+  --type-label-line: 1.4;
+  --type-label-weight: 400;
+  --type-label-tracking: 0.22em;
+  --type-label-action-family: var(--font-label);
+  --type-label-action-size: 11px;
+  --type-label-action-line: 1.4;
+  --type-label-action-weight: 400;
+  --type-label-action-tracking: 0.2em;
+  --type-label-badge-family: var(--font-label);
+  --type-label-badge-size: 10px;
+  --type-label-badge-line: 1.5;
+  --type-label-badge-weight: 600;
+  --type-label-badge-tracking: 0.16em;
+  --type-chart-annotation-family: var(--font-body);
+  --type-chart-annotation-size: 15px;
+  --type-chart-annotation-line: 1.3;
+  --type-chart-annotation-weight: 500;
+  --type-chart-annotation-tracking: 0;
+  --type-chart-value-family: var(--font-body);
+  --type-chart-value-size: 12px;
+  --type-chart-value-line: 1.3;
+  --type-chart-value-weight: 400;
+  --type-chart-value-tracking: 0.02em;
+  --type-chart-label-family: var(--font-body);
+  --type-chart-label-size: 11px;
+  --type-chart-label-line: 1.3;
+  --type-chart-label-weight: 400;
+  --type-chart-label-tracking: 0.02em;
+  --type-chart-axis-family: var(--font-label);
+  --type-chart-axis-size: 10px;
+  --type-chart-axis-line: 1.2;
+  --type-chart-axis-weight: 400;
+  --type-chart-axis-tracking: 0.1em;
+}

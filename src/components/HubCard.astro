@@ -39,7 +39,7 @@ const attrs = hasLink(item)
   .card:hover .inner, .card:global(.open) .inner, .inner:focus-visible {
     z-index: var(--z-raised); width: calc(var(--ex) * 100%);
     /* 24px / 60px: shadow geometry, not spacing */
-    box-shadow: var(--shadow-lift);
+    box-shadow: var(--lift);
   }
   .card[data-edge='m']:hover .inner, .card[data-edge='m']:global(.open) .inner, .card[data-edge='m'] .inner:focus-visible { left: calc((1 - var(--ex)) * 50%); }
   .card[data-edge='r']:hover .inner, .card[data-edge='r']:global(.open) .inner, .card[data-edge='r'] .inner:focus-visible { left: calc((1 - var(--ex)) * 100%); }

@@ -22,6 +22,7 @@ import { SECTIONS } from '../data/categories';
     position: fixed; z-index: var(--z-rail);
     left: calc(var(--edge) - var(--space-14)); top: 47%; transform: translateY(-50%);
   }
+  /* stylelint-disable-next-line declaration-property-value-allowed-list -- 2px optical gap between nav items */
   .menu ul { display: flex; flex-direction: column; gap: 2px; /* optical nudge between items */ }
   .menu li { position: relative; }
   .menu a {

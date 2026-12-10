@@ -1,0 +1,91 @@
+{
+  "ignoreFiles": [
+    "src/styles/tokens.css",
+    "src/styles/tokens.generated.css",
+    "dist/**",
+    "node_modules/**"
+  ],
+  "overrides": [
+    {
+      "files": [
+        "**/*.astro",
+        "**/*.html"
+      ],
+      "customSyntax": "postcss-html"
+    }
+  ],
+  "rules": {
+    "color-no-hex": [
+      true,
+      {
+        "message": "Use a colour token (var(--accent), var(--series-2) \u2026) instead of a hex value. See the design system's Colour section."
+      }
+    ],
+    "color-named": [
+      "never",
+      {
+        "message": "Use a colour token instead of a named colour."
+      }
+    ],
+    "function-disallowed-list": [
+      [
+        "rgb",
+        "rgba",
+        "hsl",
+        "hsla"
+      ],
+      {
+        "message": "Use a token, or color-mix() on a token, instead of a raw colour function."
+      }
+    ],
+    "declaration-property-value-allowed-list": [
+      {
+        "font-size": [
+          "/var\\(--/",
+          "/^calc\\(/",
+          "/^clamp\\(/",
+          "/^max\\(/",
+          "/^min\\(/",
+          "/^[0-9.]+em$/",
+          "inherit",
+          "100%"
+        ],
+        "/^(gap|row-gap|column-gap)$/": [
+          "/var\\(--/",
+          "/^0$/",
+          "/^calc\\(/",
+          "/^clamp\\(/",
+          "/^max\\(/",
+          "/^min\\(/",
+          "/em$/"
+        ],
+        "/^(padding|margin)(-(top|right|bottom|left|block|inline)(-(start|end))?)?$/": [
+          "/var\\(--/",
+          "/^0( 0)*$/",
+          "/^auto$/",
+          "/^0 auto$/",
+          "/^calc\\(/",
+          "/^clamp\\(/",
+          "/^max\\(/",
+          "/^min\\(/",
+          "/em$/",
+          "/em /",
+          "!important",
+          "-1px"
+        ],
+        "transition-delay": [
+          "/var\\(--/",
+          "/^calc\\(/",
+          "/^0s(, ?0s)*$/"
+        ],
+        "z-index": [
+          "/var\\(--/",
+          "/^-?[0-4]$/"
+        ]
+      },
+      {
+        "message": "Use a design-system token for this value (font sizes, spacing, delays and page-level z-index). For a deliberate optical value, add a /* stylelint-disable-next-line */ comment that says why."
+      }
+    ]
+  }
+}

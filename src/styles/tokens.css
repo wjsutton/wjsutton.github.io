@@ -48,7 +48,7 @@
   /* effects: deliberately outside the palette (shadows, vignettes, scanlines) */
   --fx-shadow: #000;
   --fx-light: #fff;
-  --shadow-lift: 0 24px 60px rgb(0 0 0 / 0.6); /* raised card (expanded HubCard) */
+  --lift: 0 24px 60px rgb(0 0 0 / 0.6); /* raised card (expanded HubCard) */
 
   /* ---- type ---- */
   --font-body: 'Saira', system-ui, sans-serif;
