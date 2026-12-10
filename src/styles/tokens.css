@@ -1,13 +1,13 @@
 /* Design tokens: the "Will Sutton" design system. One source for colour, type,
    spacing, motion, layering and layout. Change a value here and it changes
-   everywhere, including the D3 Gantt (gantt.ts reads --accent and --peri at
-   draw time). The browser theme-color in layouts/Base.astro mirrors --hud-dark.
+   everywhere, including the D3 Gantt (gantt.ts reads --series-1, --series-2 and
+   --stagger at draw time). The browser theme-color in layouts/Base.astro mirrors --hud-dark.
 
    Breakpoints (CSS can't read custom properties in @media, so use these literals):
-     1100px rail narrows; HubCard and thumbnail badges hidden
-     820px  mobile: hamburger, scroll feed, ratio 1.25
-     640px  Gantt compact layout
-     520px  phones: content hub drops to 2 columns */
+     bp-wide   1100px  rail narrows; HubCard and thumbnail badges hidden
+     bp-mobile  820px  mobile: hamburger, scroll feed, ratio 1.25
+     bp-chart   640px  Gantt compact layout
+     bp-phone   520px  phones: content hub drops to 2 columns */
 
 :root {
   /* ---- colour: six core colours plus the alternative blue ---- */
@@ -15,7 +15,7 @@
   --hud-mid: #001133;   /* raised surfaces: media wells, placeholders */
   --paper: #ffffee;     /* text */
   --accent: #55bbee;    /* primary blue */
-  --peri: #aabbee;      /* secondary: education, badges */
+  --peri: #aabbee;      /* secondary: badges, frames; chart --series-5 */
   --frame-hi: #ddddff;  /* active frame */
   --accent-2: #2f7fc1;  /* alternative blue: 4.47:1 on --hud-dark, so gradients,
                            tints and text 24px or larger only */
@@ -25,6 +25,20 @@
   --muted: color-mix(in srgb, var(--paper) 55%, transparent);
   --frame: color-mix(in srgb, var(--peri) 55%, transparent);
   --rule-strong: color-mix(in srgb, var(--accent) 35%, transparent);
+  --rule: color-mix(in srgb, var(--accent) 18%, transparent);  /* faint dividers */
+  --wash: color-mix(in srgb, var(--accent) 8%, transparent);   /* tile hover wash */
+  --glow: color-mix(in srgb, var(--accent) 18%, transparent);  /* inner glow of the active frame */
+  --glow-ring: color-mix(in srgb, var(--frame-hi) 25%, transparent);
+
+  /* chart series, in order. Never use --series-1 and --series-5 (sky and
+     periwinkle) as the only pair: they merge under protanopia and deuteranopia. */
+  --series-1: var(--accent);
+  --series-2: #eebb55;
+  --series-3: #ee7766;
+  --series-4: #55ddaa;
+  --series-5: var(--peri);
+  --series-6: #33bbaa;
+  --chart-grid: color-mix(in srgb, var(--paper) 8%, transparent);
 
   /* scrims: --hud-dark at fixed strengths, for overlays on imagery */
   --scrim-strong: color-mix(in srgb, var(--hud-dark) 92%, transparent);
@@ -34,6 +48,7 @@
   /* effects: deliberately outside the palette (shadows, vignettes, scanlines) */
   --fx-shadow: #000;
   --fx-light: #fff;
+  --shadow-lift: 0 24px 60px rgb(0 0 0 / 0.6); /* raised card (expanded HubCard) */
 
   /* ---- type ---- */
   --font-body: 'Saira', system-ui, sans-serif;
@@ -69,6 +84,7 @@
   --track-action: 0.2em;
   --track-badge: 0.16em;
   --track-caption: 0.08em; /* nav items and media captions */
+  --track-chart: 0.1em;    /* chart axis ticks: dense, so tighter than labels */
 
   /* ---- spacing (component level) ---- */
   --space-4: 4px;
@@ -77,6 +93,7 @@
   --space-14: 14px;
   --space-16: 16px;
   --space-22: 22px;
+  --space-32: 32px;
   --cut: 14px; /* clipped top-right corner on cards and media */
 
   /* ---- layout (page level, fluid) ---- */
@@ -86,20 +103,32 @@
   --gutter: clamp(20px, 3vw, 48px);            /* intro text | photo */
   --section-top: clamp(96px, 12vh, 140px);     /* desktop section padding */
   --section-bottom: clamp(84px, 10vh, 116px);
-  --layout-40: 40px;   /* mobile section padding (Showcase) */
-  --layout-48: 48px;   /* mobile section padding (Welcome intro), search height */
-  --layout-56: 56px;   /* mobile section padding (Welcome, Connect) */
-  --layout-80: 80px;   /* page foot (content hub) */
-  --layout-100: 100px; /* mobile Connect foot, clears the browser bar */
+  --section-sm: 40px;    /* mobile section padding (Showcase) */
+  --section-md: 48px;    /* mobile section padding (Welcome intro), search height */
+  --section-lg: 56px;    /* mobile section padding (Welcome, Connect) */
+  --page-foot: 80px;     /* page foot (content hub) */
+  --page-foot-lg: 100px; /* mobile Connect foot, clears the browser bar */
+  --page-max: 1280px;    /* content hub width */
+  --stage-gap: clamp(40px, 5vw, 96px);  /* Showcase: stage | thumbnails */
+  --stage-pad: clamp(24px, 4vw, 56px);  /* Showcase placeholder padding */
+  --brand-size: clamp(24px, 2.5vw, 38px);    /* type style brand-name */
+  --display-fluid: clamp(28px, 3.2vw, 48px); /* type style display-fluid */
+
+  /* ---- targets ---- */
+  --target-touch: 44px;   /* touch screens */
+  --target-pointer: 32px; /* pointer-only controls */
 
   /* ---- motion ---- */
-  --dur-fast: 0.2s;   /* hover colour, small state changes */
+  --dur-fast: 0.2s;   /* hover colour, small state changes; also the first-item lead-in */
   --dur-base: 0.3s;   /* expand, frame, captions */
   --dur-slow: 0.5s;   /* section and screen transitions, entrances */
-  --dur-xslow: 0.8s;  /* backdrop cross-fade, Gantt bars */
+  --dur-slower: 0.8s; /* backdrop cross-fade, Gantt bars */
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-io: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-screen: cubic-bezier(0.6, 0, 0.4, 1); /* home -> content hub page swap */
+  --ease-swap: cubic-bezier(0.6, 0, 0.4, 1); /* home -> content hub page swap */
+  --stagger: 0.05s;     /* one step between staggered items: calc(var(--k) * var(--stagger)) */
+  --loop-cue: 2.4s;     /* scroll cue bounce */
+  --loop-backdrop: 40s; /* backdrop Ken Burns zoom */
 
   /* ---- layers (page level; small 1-4 values inside a component stay local) ---- */
   --z-backdrop: 0;

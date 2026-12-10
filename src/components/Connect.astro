@@ -7,8 +7,9 @@ import ironViz from '../../assets/img/WillSutton_IV2022.jpg';
 import tcp from '../../assets/img/credly/tableau-certified-professional.png';
 import pbi from '../../assets/img/credly/power-bi-data-analyst.png';
 import alteryx from '../../assets/img/credly/alteryx-designer-advanced-certification.png';
-import visionary from '../assets/badges/tableau-visionary-2025.png';
-import ambassador from '../assets/badges/tableau-ambassador-2024.png';
+import visionary from '../assets/badges/tableau-visionary.svg';
+import ambassador from '../assets/badges/tableau-ambassador.svg';
+import ironVizWinner from '../assets/badges/iron-viz-winner.svg';
 import sfDataCloud from '../assets/badges/salesforce-data-cloud-consultant.png';
 import sfAi from '../assets/badges/salesforce-ai-associate.png';
 import dbtDev from '../assets/badges/dbt-certified-developer.png';
@@ -36,8 +37,6 @@ const ironVizBlog = 'https://www.tableau.com/blog/iron-viz-2022-championship';
 
 const badges = [
   { name: 'Claude Certified Architect – Foundations', href: 'https://www.credly.com/badges/018c2315-0431-463f-b72d-567663aae716/public_url', src: claudeArch },
-  { name: 'Tableau Visionary 2025', href: 'https://www.credly.com/badges/947c3da1-cb39-4110-9b69-cc5be793b917/public_url', src: visionary },
-  { name: 'Tableau Ambassador 2024', href: 'https://www.credly.com/badges/495305b6-0fb9-494f-b63e-76bf90b92a2c/public_url', src: ambassador },
   { name: 'Tableau Certified Professional', href: 'https://www.credly.com/badges/f481f7d5-a216-4ffc-aa1b-74b7fe388fab', src: tcp },
   { name: 'Power BI Data Analyst', href: 'https://www.credly.com/badges/357d7051-7b8e-4e3a-a0e4-24e6e554b02b', src: pbi },
   { name: 'Alteryx Designer Advanced', href: 'https://www.credly.com/badges/eaebd799-b3cf-460b-b844-da4bc9fe35ab/public_url', src: alteryx },
@@ -46,6 +45,16 @@ const badges = [
   { name: 'dbt Certified Developer', href: 'https://credentials.getdbt.com/4bdd19a8-b15b-40fa-9fcb-6f2e3d8d1b0c#acc.8JWUF6uB', src: dbtDev },
   { name: 'dbt Certified Architect', href: 'https://credentials.getdbt.com/fe2920d2-045c-4839-874b-ce2586dec021#acc.irZHeMmA', src: dbtArch },
   { name: 'dbt Authorized Trainer', href: 'https://credentials.getdbt.com/e532120a-cb26-4638-aa32-2c2eea988687#acc.2D0MveAw', src: dbtTrainer },
+];
+
+// Achievement wordmarks from the Tableau Public profile, in Tableau's colours.
+// Recoloured for the dark ground: Iron Viz navy lettering to --paper (#ffffee),
+// Ambassador #5867e8 to #8c97f2 and Visionary #1d83d5 to #5aa9ea.
+const tableauProfile = 'https://public.tableau.com/app/profile/wjsutton/vizzes';
+const awards = [
+  { name: 'Tableau Ambassador', count: 5, colour: '#8c97f2', href: tableauProfile, src: ambassador },
+  { name: 'Tableau Visionary', count: 4, colour: '#5aa9ea', href: tableauProfile, src: visionary },
+  { name: 'Iron Viz Winner', count: 1, colour: '', href: ironVizBlog, src: ironVizWinner },
 ];
 
 const social = [
@@ -58,14 +67,14 @@ const social = [
 ---
 
 <div class="scroller connect">
-  <div class="c-block anim intro-grid">
+  <div class="c-block anim intro-grid" style="--k:0">
     <Intro />
     <div class="intro-photo">
       <Image src={hero} alt="Will Sutton" width={800} widths={[320, 480, 640, 800]} sizes="(max-width: 820px) 90vw, 360px" loading="lazy" />
     </div>
   </div>
 
-  <div class="c-block anim wc">
+  <div class="c-block anim wc" style="--k:1">
     <div class="flow wc-top">
       <h2 class="t-h1">A World Champion in <span class="accent">Data Visualisation</span></h2>
       <p>Since 2013, I've been hooked on building data visualisations with Tableau. This passion has led to several career highlights:</p>
@@ -84,7 +93,7 @@ const social = [
     </a>
   </div>
 
-  <div class="c-block anim flow">
+  <div class="c-block anim flow" style="--k:2">
     <h2 class="t-h1">Career timeline, <span class="accent" id="tl-range">{tl.range}</span></h2>
     <p class="c-sub label label--action" id="tl-years">{tl.years}</p>
     <div id="gantt" class="gantt">
@@ -106,9 +115,9 @@ const social = [
     <p class="c-note"><span id="tl-sectors">{tl.sectors}</span> <a class="link-inline" href={linkedIn} target="_blank" rel="noopener">LinkedIn</a>.</p>
   </div>
 
-  <div class="c-block anim flow">
+  <div class="c-block anim flow" style="--k:3">
     <h2 class="t-h2">Certifications</h2>
-    <ul class="badges">
+    <ul class="badges" style={`--cols:${Math.ceil(badges.length / 2)}`}>
       {
         badges.map((b) => (
           <li>
@@ -119,9 +128,21 @@ const social = [
         ))
       }
     </ul>
+    <ul class="awards">
+      {
+        awards.map((a) => (
+          <li>
+            <a class="award" href={a.href} target="_blank" rel="noopener" title={a.count > 1 ? `${a.name}, ${a.count} times` : a.name}>
+              <img src={a.src.src} width={a.src.width} height={a.src.height} alt={a.count > 1 ? `${a.name}, ${a.count} times` : a.name} loading="lazy" />
+              {a.count > 1 && <span class="award-n" style={`color:${a.colour}`} aria-hidden="true">{a.count}</span>}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 
-  <div class="c-block anim flow">
+  <div class="c-block anim flow" style="--k:4">
     <h2 class="t-h1">Let’s <span class="accent">connect</span></h2>
     <p>Questions about anything on this page, or something you’ve seen elsewhere? Message me on <a class="link-inline" href={linkedIn} target="_blank" rel="noopener">LinkedIn</a> and I’ll reply when I’m available. Prefer a more direct route? Reach out to your account manager at <a class="link-inline" href="https://www.theinformationlab.co.uk/" target="_blank" rel="noopener">The Information Lab</a> and they’ll help.</p>
     <ul class="social label label--action">
@@ -136,13 +157,13 @@ const social = [
     display: flex; flex-direction: column; justify-content: safe center; align-items: flex-start;
     /* Never under the rail or the brand; measured by Brand.astro. */
     padding: max(var(--section-top), var(--brand-b, 0px)) var(--edge) var(--section-bottom)
-      max(calc(var(--rail) + var(--edge)), var(--brand-r, 0px), calc((100vw - 900px) / 2));
+      max(calc(var(--rail) + var(--edge)), var(--brand-r, 0px), calc((100vw - 900px) / 2)); /* 900px: column width, matches .c-block */
     overflow-x: hidden; overflow-y: auto; scrollbar-width: none;
     color: var(--muted-stronger);
   }
   .connect::-webkit-scrollbar { display: none; }
 
-  .c-block { flex: none; width: min(900px, 100%); }
+  .c-block { flex: none; width: min(900px, 100%); } /* 900px: reading column for the whole section */
   .c-block + .c-block { margin-top: var(--s3); }
   .flow > * + * { margin-top: var(--flow, var(--s0)); }
   .flow > :is(.t-h1, .t-h2) + * { --flow: var(--s-1); }
@@ -160,10 +181,27 @@ const social = [
   }
   .wc-media img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 20%; }
 
-  .badges { display: flex; flex-wrap: wrap; gap: var(--space-12); }
-  .badge { width: 76px; height: 76px; display: flex; align-items: center; justify-content: center; transition: transform var(--dur-fast); }
+  /* Two even rows on wide screens: cap the width at half the badges (rounded up),
+     so the list never leaves a single badge on its own. Wraps freely on narrow screens. */
+  .badges {
+    --badge: 76px; /* badge size, matches the Image width */
+    display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-12);
+    margin-inline: auto;
+    max-width: calc(var(--cols) * var(--badge) + (var(--cols) - 1) * var(--space-12));
+  }
+  .badge { width: var(--badge); height: var(--badge); display: flex; align-items: center; justify-content: center; transition: transform var(--dur-fast); }
   .badge:hover { transform: translateY(-3px); }
   .badge img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+  /* Tableau Public achievements: a row of wordmarks under the cert badges. */
+  .awards { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-8) var(--space-32); }
+  .award { position: relative; display: block; padding: var(--space-8) var(--space-12) var(--space-8) 0; transition: transform var(--dur-fast); }
+  .award:hover { transform: translateY(-3px); }
+  .award img { height: 31px; width: auto; } /* the wordmarks' native height */
+  .award-n {
+    position: absolute; top: var(--space-4); right: 0;
+    font-family: var(--font-body); font-size: var(--text-12); font-weight: 500; line-height: 1;
+  }
 
   .social {
     display: flex; flex-wrap: wrap; gap: var(--space-22); padding-top: var(--space-16);
@@ -174,24 +212,16 @@ const social = [
   /* Staggered entrance */
   .anim { opacity: 0; transform: translateY(var(--space-12)); transition: opacity var(--dur-slow) ease, transform var(--dur-slow) var(--ease-io); }
   :global(.section.is-active) .anim { opacity: 1; transform: none; }
-  :global(.section.is-active) .anim:nth-child(1) { transition-delay: 0.06s; }
-  :global(.section.is-active) .anim:nth-child(2) { transition-delay: 0.13s; }
-  :global(.section.is-active) .anim:nth-child(3) { transition-delay: 0.2s; }
-  :global(.section.is-active) .anim:nth-child(4) { transition-delay: 0.27s; }
-  :global(.section.is-active) .anim:nth-child(5) { transition-delay: 0.34s; }
+  :global(.section.is-active) .anim { transition-delay: calc(var(--dur-fast) + var(--k) * var(--stagger)); }
 
   /* ---- Gantt (elements are created by D3, hence :global) ---- */
   .gantt { position: relative; margin-top: var(--space-16); }
   /* The [data-ssr] copy for crawlers/no-JS is .sr-only; gantt.ts removes it on first draw. */
   .gantt :global(svg) { display: block; overflow: visible; }
   .gantt :global(.g-probe) { position: absolute; visibility: hidden; left: 0; top: 0; }
-  .gantt :global(.g-label) { font-family: var(--font-body); font-size: var(--text-11); letter-spacing: 0.02em; fill: var(--paper); }
-  .gantt :global(.g-til) { font-size: var(--text-15); letter-spacing: 0; }
-  /* D3 axis <text>: classes cannot be added, so the .label style is applied via tokens. */
-  .gantt :global(.g-axis text) { font-family: var(--font-label); font-size: var(--text-10); letter-spacing: var(--track-label); fill: var(--muted); }
-  .gantt :global(.g-grid line) { stroke: color-mix(in srgb, var(--paper) 7%, transparent); }
-  .gantt :global(.g-yrs) { font-family: var(--font-body); font-size: var(--text-12); fill: var(--paper); }
-  .gantt :global(.g-legend text) { font-family: var(--font-body); font-size: var(--text-11); fill: var(--muted-stronger); }
+  /* Text uses the chart styles in global.css (.t-chart-*), set as classes by gantt.ts. */
+  .gantt :global(.g-legend text) { fill: var(--muted-stronger); }
+  .gantt :global(.g-grid line) { stroke: var(--chart-grid); }
   .gantt :global(.g-hit) { fill: transparent; }
   .gantt :global(.g-bar) { cursor: pointer; outline: none; transition: opacity var(--dur-fast); }
   .gantt :global(.g-orgs) { pointer-events: none; transition: opacity var(--dur-fast); }
@@ -200,7 +230,7 @@ const social = [
   .gantt :global(svg.focus:not(.til-hi) .g-orgs) { opacity: 0.3; }
   .gantt :global(rect.seg) {
     transform-box: fill-box; transform-origin: left center;
-    transform: scaleX(0); transition: transform var(--dur-xslow) var(--ease-out);
+    transform: scaleX(0); transition: transform var(--dur-slower) var(--ease-out);
   }
   :global(.section.is-active) .gantt :global(svg.ready rect.seg) { transform: scaleX(1); }
 
@@ -211,9 +241,9 @@ const social = [
   }
   .gantt :global(.g-item) { position: relative; padding-bottom: var(--space-22); }
   .gantt :global(.g-item)::before {
-    content: ''; position: absolute; left: calc(-1 * var(--space-22)); top: 5px; width: 9px; height: 9px; /* 9px timeline marker */ background: var(--accent);
+    content: ''; position: absolute; left: calc(-1 * var(--space-22)); top: 5px; width: 9px; height: 9px; /* 9px timeline marker */ background: var(--series-1);
   }
-  .gantt :global(.g-item.g-edu)::before { background: var(--peri); }
+  .gantt :global(.g-item.g-edu)::before { background: var(--series-2); }
   .gantt :global(.g-item.g-cont) { margin-top: calc(-1 * var(--space-8)); }
   .gantt :global(.g-item p) { margin: 0; max-width: none; }
   .gantt :global(.g-org-group) { font-size: var(--s0); font-weight: 500; color: var(--paper); margin-bottom: var(--space-4) !important; }
@@ -221,22 +251,22 @@ const social = [
   .gantt :global(.g-title) { font-weight: 500; color: var(--paper); line-height: var(--lh-caption); margin-top: 2px !important; /* 2px: optical nudge */ }
   .gantt :global(.g-org) { font-size: 0.9em; color: var(--muted-stronger); }
   .gantt :global(.g-dur) { display: flex; align-items: center; gap: var(--space-8); margin-top: var(--space-8) !important; font-size: var(--text-12); color: var(--paper); }
-  .gantt :global(.g-dbar) { flex: none; height: 9px; /* 9px bar thickness */ background: var(--accent); }
-  .gantt :global(.g-edu .g-dbar) { background: var(--peri); }
+  .gantt :global(.g-dbar) { flex: none; height: 9px; /* 9px bar thickness */ background: var(--series-1); }
+  .gantt :global(.g-edu .g-dbar) { background: var(--series-2); }
   .gantt :global(.g-key) { display: flex; gap: var(--space-16); margin: var(--space-4) 0 0 !important; font-size: var(--text-12); color: var(--muted-stronger); }
-  .gantt :global(.g-key span)::before { content: ''; display: inline-block; width: var(--space-12); height: 9px; margin-right: var(--space-8); background: var(--accent); }
-  .gantt :global(.g-key .g-edu)::before { background: var(--peri); }
+  .gantt :global(.g-key span)::before { content: ''; display: inline-block; width: var(--space-12); height: 9px; margin-right: var(--space-8); background: var(--series-1); }
+  .gantt :global(.g-key .g-edu)::before { background: var(--series-2); }
 
   @media (max-width: 820px) {
-    .connect { position: relative; inset: auto; padding: var(--layout-56) var(--edge) var(--layout-100); overflow: visible; }
+    .connect { position: relative; inset: auto; padding: var(--section-lg) var(--edge) var(--page-foot-lg); overflow: visible; }
     .anim { opacity: 1; transform: none; }
     .gantt :global(rect.seg) { transform: none; }
-    .intro-photo { max-width: 420px; }
+    .intro-photo { max-width: 420px; } /* 420px: photo and video cap on mobile */
     .wc { grid-template-columns: 1fr; }
     .wc-text { grid-column: 1; }
     .wc-media { grid-row: 3; max-width: 420px; }
     .social { gap: var(--space-4) var(--space-16); }
-    .social a { display: inline-flex; align-items: center; min-height: 44px; /* touch target */ padding-bottom: 0; }
+    .social a { display: inline-flex; align-items: center; min-height: var(--target-touch); padding-bottom: 0; }
   }
 </style>
 

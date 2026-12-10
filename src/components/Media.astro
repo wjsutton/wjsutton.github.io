@@ -44,7 +44,7 @@ const style = item.focus ? `--focus:${item.focus}` : undefined;
     position: absolute; inset: 0;
     display: flex; flex-direction: column; justify-content: center; gap: var(--space-8);
     /* bottom = 22 + 8: clears the caption band */
-    padding: var(--space-14) var(--space-16) calc(var(--space-22) + var(--space-8));
+    padding: var(--space-14) var(--space-16) var(--space-32);
     background: radial-gradient(120% 90% at 85% 10%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%), var(--hud-mid);
   }
   .m-ph .label { color: var(--accent); }

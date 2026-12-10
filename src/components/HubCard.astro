@@ -39,7 +39,7 @@ const attrs = hasLink(item)
   .card:hover .inner, .card:global(.open) .inner, .inner:focus-visible {
     z-index: var(--z-raised); width: calc(var(--ex) * 100%);
     /* 24px / 60px: shadow geometry, not spacing */
-    box-shadow: 0 24px 60px color-mix(in srgb, var(--fx-shadow) 60%, transparent);
+    box-shadow: var(--shadow-lift);
   }
   .card[data-edge='m']:hover .inner, .card[data-edge='m']:global(.open) .inner, .card[data-edge='m'] .inner:focus-visible { left: calc((1 - var(--ex)) * 50%); }
   .card[data-edge='r']:hover .inner, .card[data-edge='r']:global(.open) .inner, .card[data-edge='r'] .inner:focus-visible { left: calc((1 - var(--ex)) * 100%); }
@@ -69,7 +69,7 @@ const attrs = hasLink(item)
   .card:hover .det, .card:global(.open) .det, .inner:focus-visible .det { max-height: 260px; /* animation target, taller than any description */ opacity: 1; padding: var(--space-12) var(--space-14) var(--space-14); }
   .tag { color: var(--accent); }
   .det p:not(.tag) { line-height: var(--lh-body); color: var(--muted-stronger); text-wrap: pretty; }
-  .go { display: flex; align-items: center; gap: var(--space-8); min-height: 32px; /* tap target */ color: var(--paper); }
+  .go { display: flex; align-items: center; gap: var(--space-8); min-height: var(--target-pointer); color: var(--paper); }
   .inner:hover .go { color: var(--accent); }
 
   /* Badges don't fit small cards. */

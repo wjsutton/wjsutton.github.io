@@ -66,12 +66,12 @@ SECTIONS.forEach((s, i) => photos.set(s.backdrop, [...(photos.get(s.backdrop) ??
     position: absolute; inset: -3%; width: 106%; height: 106%; max-width: none;
     object-fit: cover;
     filter: saturate(0.64) brightness(0.84) contrast(1.05);
-    opacity: 0; transition: opacity var(--dur-xslow) ease;
+    opacity: 0; transition: opacity var(--dur-slower) ease;
   }
   .bd-img.is-active {
     opacity: 1;
     transform-origin: 54% 44%;
-    animation: kenburns 40s ease-in-out infinite alternate;
+    animation: kenburns var(--loop-backdrop) ease-in-out infinite alternate;
   }
   @keyframes kenburns {
     from { transform: scale(1.05); }
