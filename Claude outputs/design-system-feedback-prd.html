@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system feedback PRD</title>
+<meta name="claude:search" content="A product requirements document giving feedback on a personal website design system, based on what was missing when the site was brought in line with it. It lists gaps in spacing, opacity, type styles, states, motion and accessibility rules, each with evidence and a proposed fix. Dark navy page with pale text and sky-blue accents, with a ruler graphic comparing approved scale steps to the values the build still needed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500&family=Saira+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm engineering memo, written back to the system's owner.
+   IDEA: the design system's own spec sheet, annotated by the person who built from it.
+   PICTURE: two rulers, approved steps solid, values the build had to invent hollow.
+   COLOUR and TYPE: the system itself: #001122 ground, #ffffee paper, #55bbee accent, #aabbee peri; Saira + Saira Semi Condensed.
+   LAYOUT: one 760px column, ruler under the summary, requirements as numbered cards by priority. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffee,#001122);--ink:light-dark(#001122,#ffffee);
+  --muted:light-dark(color-mix(in srgb,#001122 68%,transparent),color-mix(in srgb,#ffffee 72%,transparent));
+  --accent:light-dark(#2f7fc1,#55bbee);--peri:light-dark(#5a6db0,#aabbee);
+  --panel:light-dark(#f4f4e0,#001133);--rule:light-dark(color-mix(in srgb,#001122 16%,transparent),color-mix(in srgb,#aabbee 30%,transparent));
+  --cut:14px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Saira,system-ui,sans-serif;overflow-x:clip}
+main{max-width:800px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px) 80px}
+h1{font-weight:400;font-size:clamp(32px,5vw,46px);line-height:1.05;text-wrap:balance;margin:0 0 16px}
+h2{font-weight:500;font-size:22px;line-height:1.2;margin:48px 0 12px}
+h3{font-weight:500;font-size:17px;line-height:1.3;margin:0}
+p,li{max-width:68ch}
+.meta{font-family:'Saira Semi Condensed',sans-serif;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 20px;margin-bottom:28px}
+.lede{font-size:19px;line-height:1.5}
+.scroll{display:flex;gap:18px;overflow-x:auto;padding:12px 0;border-block:1px solid var(--rule);margin:28px 0 8px;font-family:'Saira Semi Condensed',sans-serif;font-size:14px}
+.scroll a{flex:none;color:var(--accent);text-decoration:none;white-space:nowrap}
+@media(min-width:900px){.scroll{position:sticky;top:0;background:var(--bg);z-index:2}}
+.fig-wrap{margin:28px 0 8px;padding:20px;background:var(--panel);clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%)}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--muted);margin-top:8px}
+.key i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.key .a{background:var(--accent)}.key .n{border:2px solid var(--peri)}
+.cap{font-size:14px;color:var(--muted);margin:6px 0 0}
+.req{border-top:1px solid var(--rule);padding:20px 0}
+.req header{display:flex;gap:12px;align-items:baseline;margin-bottom:8px}
+.id{font-family:'Saira Semi Condensed',sans-serif;font-weight:600;font-size:13px;color:var(--bg);background:var(--accent);padding:2px 8px;white-space:nowrap}
+.req.p1 .id{background:var(--peri)}.req.p2 .id{background:var(--muted)}
+.req dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 16px;margin:0}
+.req dt{font-family:'Saira Semi Condensed',sans-serif;font-weight:500;color:var(--muted);font-size:15px}
+.req dd{margin:0}
+.req ul{margin:0;padding-left:18px}
+code{font-size:.92em;color:var(--accent);overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:500;color:var(--muted)}
+.ok li{margin-bottom:6px}
+@media(max-width:600px){.req dl{grid-template-columns:1fr}.req dt{margin-top:6px}
+  table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<main>
+<h1>The design system covers colour and core type well. Spacing, opacity, states and motion still need decisions.</h1>
+<div class="meta"><span>PRD · feedback on the "Will Sutton" design system</span><span>From: the implementation of the consistency PRD on wjsutton.github.io</span><span>10 December 2026</span></div>
+
+<p class="lede">Bringing the site in line with the system meant making about 40 decisions the system didn't cover. Each one is now a token in <code>tokens.css</code>, but none has been reviewed as design. This PRD lists them so they can be approved, changed or rejected, and added to the system.</p>
+
+<nav class="scroll" aria-label="Sections"><a href="#picture">Overview</a><a href="#p0">P0: guesses that changed the look</a><a href="#p1">P1: missing styles and rules</a><a href="#p2">P2: documentation</a><a href="#worked">What worked</a><a href="#questions">Open questions</a></nav>
+
+<section id="picture">
+<div class="fig-wrap">
+  <div class="fig"><svg id="ruler" role="img" aria-label="Two rulers. Spacing: approved 4, 8, 12, 14, 16 and 22 pixels; the build also needed 2, 30, 40, 48, 56, 80 and 100. Text: approved 10, 11, 12, 15, 17, 20.8, 25.5, 38.25 and 57.4 pixels; the build also needed 16, and fluid ranges 24 to 38 and 28 to 48."></svg></div>
+  <div class="key"><span><i class="a"></i>In the design system</span><span><i class="n"></i>Needed by the build, invented as a token</span></div>
+</div>
+<p class="cap">Approved steps cluster below 22px. Above that, page-level spacing, form text and fluid display sizes had no step to use.</p>
+</section>
+
+<section id="p0">
+<h2>P0: gaps where the build had to guess, and the guess is visible</h2>
+
+<article class="req"><header><span class="id">P0-1</span><h3>Define an opacity ramp and named overlay roles</h3></header><dl>
+<dt>Evidence</dt><dd>The system gives six solid colours but no alphas. The code needs them everywhere: text tints (55%, 72%), frame (55%), rules (35%), glows (18%, 25%), accent washes (8%, 10%, 14%) and scrims over imagery (92%, 70%, 40%, plus one-offs at 94, 85, 82, 74, 55, 45, 35 and 30%). These were kept from the old code, now as <code>color-mix()</code>, but nobody has chosen them.</dd>
+<dt>Risk</dt><dd>Text contrast over the photo and video backdrops depends on scrim strength, which isn't specified. The PRD's contrast checks only cover text on flat <code>#001122</code>.</dd>
+<dt>Proposal</dt><dd><ul><li>An alpha ramp of six steps, for example 8, 18, 35, 55, 72 and 92%.</li><li>Named roles: <code>muted</code>, <code>muted-strong</code>, <code>frame</code>, <code>rule</code>, <code>glow</code>, <code>scrim-soft</code>, <code>scrim</code>, <code>scrim-strong</code>.</li><li>A rule: text over imagery sits on at least <code>scrim</code> (70%) and must reach 4.5:1 against the lightest frame of the backdrop.</li></ul></dd>
+</dl></article>
+
+<article class="req"><header><span class="id">P0-2</span><h3>Extend the spacing scale above 22px and add a layout tier</h3></header><dl>
+<dt>Evidence</dt><dd><ul><li>The NavRail link needs 30px on the right (built as 22 + 8).</li><li>The caption fade needed 26 to 28px and was squeezed to 22.</li><li>The mobile card padding needed 30px (also built as 22 + 8).</li><li>Page padding uses 40, 48, 56, 80 and 100px, plus fluid clamps.</li><li>The 12, 14 and 16 steps sit 2px apart, so mapping near misses was arbitrary: 10px went to 8 or 12 case by case.</li></ul></dd>
+<dt>Proposal</dt><dd><ul><li>Add a 32px step (and 24px, if 22 is mainly for list indents).</li><li>Add a layout tier with roles: section padding on mobile (40, 48, 56) and page foot (80, 100).</li><li>Either give 14px a role (it is also the corner cut) or drop it and keep 12 and 16.</li></ul></dd>
+</dl></article>
+
+<article class="req"><header><span class="id">P0-3</span><h3>Specify the states of the clipped frame and other controls</h3></header><dl>
+<dt>Evidence</dt><dd><ul><li>The frame had three different "active" looks: an inset glow; a ring plus a 40px glow at 18%; and a ring plus a 30px glow at 22%.</li><li>The build picked the second and named it <code>--frame-glow</code>.</li><li>Hover, selected, expanded and keyboard focus now share it, but nothing in the system says they should.</li><li>Chip pressed (accent fill), link hover (accent text) and CTA hover (accent plus a wider gap) are also only in code.</li></ul></dd>
+<dt>Proposal</dt><dd>A state table for each control (frame, chip, inline link, CTA, nav item), with rest, hover, active or selected, focus and disabled rows, giving exact border, fill, glow and text values.</dd>
+</dl></article>
+</section>
+
+<section id="p1">
+<h2>P1: styles and rules the build needed</h2>
+
+<article class="req p1"><header><span class="id">P1-1</span><h3>Add the missing text styles</h3></header><dl>
+<dt>Evidence</dt><dd>The five heading styles and three label styles covered most text, but these were left as one-offs:</dd>
+</dl>
+<table class="stack"><thead><tr><th>Style in code</th><th>Spec</th><th>Where</th></tr></thead><tbody>
+<tr><td>Nav item</td><td>15px, 500, uppercase, 0.08em</td><td>Section rail, mobile menu</td></tr>
+<tr><td>Media caption</td><td>11px, 500, uppercase, 0.08em, line height 1.3</td><td>Hub cards, Showcase thumbnails</td></tr>
+<tr><td>Tagline</td><td>Semi Condensed 12px, 500, uppercase, 0.04em, line height 1.6</td><td>Under the brand name</td></tr>
+<tr><td>Brand name</td><td>Fluid 24 to 38px, uppercase, 0.06em, line height 0.95</td><td>Top left</td></tr>
+<tr><td>Placeholder title</td><td>Fluid 28 to 48px, −0.015em</td><td>Featured item with no image</td></tr>
+<tr><td>Welcome line</td><td>Body size, line height 1.9</td><td>End of the intro</td></tr>
+</tbody></table>
+<dl><dt>Proposal</dt><dd><ul><li>Add nav, caption and tagline as named styles.</li><li>Add one fluid display style with a fixed range.</li><li>State the exact mobile heading sizes. The table says "about 29px"; the actual value is 15px × 1.25ⁿ.</li></ul></dd></dl>
+</article>
+
+<article class="req p1"><header><span class="id">P1-2</span><h3>Set a minimum size for form text</h3></header><dl>
+<dt>Evidence</dt><dd>The consistency PRD asked for the search input to use body size. On mobile that is 15px, and iOS Safari zooms the page when an input under 16px is focused. The build uses <code>max(16px, var(--s0))</code>, which is off scale.</dd>
+<dt>Proposal</dt><dd>Inputs and selects use 16px or larger at every width. Either add 16px as a form-only step or let form text follow the 17px desktop body size.</dd>
+</dl></article>
+
+<article class="req p1"><header><span class="id">P1-3</span><h3>Add a data-visualisation section</h3></header><dl>
+<dt>Evidence</dt><dd><ul><li>The career Gantt has its own type: axis 10px, bar labels 11px, years 12px, the current role 15px, legend 11px.</li><li>The axis used 0.1em tracking and was forced to 0.22em.</li><li>Series colours (work = accent, education = peri), the grid line (paper at 7%) and the bar focus stroke are not in the system.</li><li>For a data-viz portfolio, this is the most likely place for new charts to drift.</li></ul></dd>
+<dt>Proposal</dt><dd><ul><li>A chart type ramp (axis, tick, data label, annotation).</li><li>Categorical series colours beyond two, with contrast checked on <code>#001122</code>.</li><li>Gridline and reference-line tints.</li><li>Focus and hover marks for SVG.</li></ul></dd>
+</dl></article>
+
+<article class="req p1"><header><span class="id">P1-4</span><h3>Add motion tokens</h3></header><dl>
+<dt>Evidence</dt><dd><ul><li>The code had 13 durations.</li><li>The build reduced them to four (0.2, 0.3, 0.5 and 0.8s) and three eases (out, in-out, and a screen-swap curve).</li><li>Stagger steps (0.04 to 0.07s), the 40s Ken Burns loop and the 2.4s scroll cue are still literals.</li><li>The reduced-motion rule exists in code only.</li></ul></dd>
+<dt>Proposal</dt><dd>Approve or change the four durations and three eases, define one stagger step, and write the reduced-motion policy into the system: what stops, what fades, what stays.</dd>
+</dl></article>
+
+<article class="req p1"><header><span class="id">P1-5</span><h3>Write down the focus and touch-target rules</h3></header><dl>
+<dt>Evidence</dt><dd><ul><li>Focus is a 2px accent outline at 3px offset, with two exceptions where a container clips it: search at 0, and the mobile feed at −2px.</li><li>Tap targets are 44px on mobile, but chips are 40px on desktop and the card link is 32px.</li></ul></dd>
+<dt>Proposal</dt><dd><ul><li>Focus: 2px accent, offset 3px, or inset when the container clips.</li><li>Targets: at least 44px on touch layouts and 32px on pointer layouts.</li></ul></dd>
+</dl></article>
+
+<article class="req p1"><header><span class="id">P1-6</span><h3>Give badges content and placement rules</h3></header><dl>
+<dt>Evidence</dt><dd><ul><li>At 10px the badge only fits on media wider than about 200px. It is now hidden in thumbnails and on hub cards at 1100px and below.</li><li>The 24-character limit lives in <code>CONTENT.md</code>.</li><li>Its 7px side padding is off the spacing scale.</li></ul></dd>
+<dt>Proposal</dt><dd>Record the maximum length, the minimum host width and where badges never appear, and choose an on-scale padding (8px) or document 7px as optical.</dd>
+</dl></article>
+</section>
+
+<section id="p2">
+<h2>P2: things to document</h2>
+<table class="stack"><thead><tr><th>Topic</th><th>What the code does today</th><th>Add to the system</th></tr></thead><tbody>
+<tr><td>Breakpoints</td><td>1100 (rail narrows, badges hide), 820 (mobile, scale ratio 1.25), 640 (Gantt list), 520 (2-column hub)</td><td>The four widths and what changes at each</td></tr>
+<tr><td>Layers</td><td>Backdrop, content, rail, raised card, sticky bar, overlay, brand, burger</td><td>The order, so overlays never cover the brand or the menu button</td></tr>
+<tr><td>Emphasis</td><td>Italics are turned off site-wide; emphasis is weight 500 in paper</td><td>The rule, and that <code>&lt;em&gt;</code> and <code>&lt;cite&gt;</code> are never italic</td></tr>
+<tr><td>Effects</td><td>Black shadows (60%, 70%), vignettes and a 4% white scanline</td><td>Effects as named, non-palette values</td></tr>
+<tr><td>Alternative blue</td><td>Used only in the nav gradient and a backdrop tint</td><td>Which uses are allowed, given 4.47:1 on the page ground</td></tr>
+<tr><td>Font weights</td><td>Saira 400 and 500; Semi Condensed 400, 500 and 600</td><td>The shipped weights, so unused ones aren't loaded again</td></tr>
+<tr><td>Light surfaces</td><td>None, but <code>--accent</code> on <code>--paper</code> is about 2:1</td><td>A note that accent is for dark grounds only, if a light theme ever comes</td></tr>
+</tbody></table>
+</section>
+
+<section id="worked">
+<h2>What worked</h2>
+<ul class="ok">
+<li><b>Six colours plus one alternative.</b> Every old literal mapped onto a token without a design decision, and deriving the tints with <code>color-mix()</code> means a palette change is now one edit.</li>
+<li><b>The modular scale.</b> Headings follow the mobile ratio automatically, and the five named styles replaced the local size and line-height pairs in every component.</li>
+<li><b>Three label styles.</b> They collapsed four letter-spacings and five sizes into three, with no visual loss.</li>
+<li><b>The 10px floor.</b> It is clear and testable. The only cost was the badge, and rendering tests had already settled that.</li>
+<li><b>The 14px corner cut.</b> It was used consistently and needed no change.</li>
+</ul>
+</section>
+
+<section id="questions">
+<h2>Open questions for the owner</h2>
+<ol>
+<li>Should the scrim strengths be chosen by eye, or set from a contrast target over the brightest backdrop frame?</li>
+<li>Is 14px a spacing step or only the corner cut?</li>
+<li>Should form text get its own 16px step, or use 17px at every width?</li>
+<li>Does the system want a chart palette beyond accent and peri, given most of the portfolio is data visualisation?</li>
+<li>Are motion and layering in scope for the design system, or engineering conventions kept in <code>tokens.css</code>?</li>
+</ol>
+</section>
+</main>
+<script>
+{
+  const s = document.getElementById('ruler');
+  const rows = [
+    { name: 'Spacing (px)', max: 104, approved: [4, 8, 12, 14, 16, 22], needed: [2, 30, 40, 48, 56, 80, 100], ranges: [] },
+    { name: 'Text (px)', max: 60, approved: [10, 11, 12, 15, 17, 20.8, 25.5, 38.25, 57.4], needed: [16], ranges: [[24, 38], [28, 48]] }
+  ];
+  const fmt = v => (Math.round(v * 10) / 10).toString();
+  const draw = () => {
+    const W = s.clientWidth, H = s.clientHeight, narrow = W < 520;
+    const L = 8, R = W - 16, band = H / rows.length;
+    const css = getComputedStyle(document.documentElement);
+    const acc = css.getPropertyValue('--accent').trim() || '#55bbee';
+    let out = '';
+    rows.forEach((r, i) => {
+      const y = band * i + band * 0.5, x = v => L + (v / r.max) * (R - L);
+      out += `<text x="${L}" y="${band * i + 22}" font-size="14" font-weight="500" fill="currentColor">${r.name}</text>`;
+      out += `<line x1="${L}" x2="${R}" y1="${y}" y2="${y}" stroke="currentColor" stroke-opacity=".25"/>`;
+      r.ranges.forEach(([a, b], k) => {
+        const yy = y + 14 + k * 8;
+        out += `<rect x="${x(a)}" y="${yy}" width="${x(b) - x(a)}" height="4" fill="none" stroke="var(--peri)" stroke-width="1.5"/>`;
+      });
+      const lastEnd = [[], []];
+      const place = (v, row) => {
+        const px = x(v), w = fmt(v).length * 7 + 6;
+        let lane = 0;
+        while ((lastEnd[row][lane] ?? -1e9) > px - w / 2) lane++;
+        lastEnd[row][lane] = px + w / 2;
+        return lane;
+      };
+      r.approved.forEach(v => {
+        const lane = place(v, 0), ty = y - 16 - lane * 14;
+        out += `<rect x="${x(v) - 3}" y="${y - 9}" width="6" height="18" fill="${acc}"/>`;
+        if (!narrow || lane < 2) out += `<text x="${x(v)}" y="${ty}" font-size="12" text-anchor="middle" fill="currentColor">${fmt(v)}</text>`;
+      });
+      r.needed.forEach(v => {
+        const lane = place(v, 1), ty = y + 26 + (r.ranges.length ? 16 : 0) + lane * 14;
+        out += `<rect x="${x(v) - 3}" y="${y - 9}" width="6" height="18" fill="none" stroke="var(--peri)" stroke-width="2"/>`;
+        out += `<text x="${x(v)}" y="${ty}" font-size="12" text-anchor="middle" fill="var(--peri)">${fmt(v)}</text>`;
+      });
+      if (r.ranges.length && !narrow) out += `<text x="${x(48) + 8}" y="${y + 24}" font-size="12" fill="var(--peri)">fluid display ranges</text>`;
+    });
+    s.innerHTML = out;
+  };
+  const ro = new ResizeObserver(draw); ro.observe(s);
+}
+</script>
+</body>
+</html>

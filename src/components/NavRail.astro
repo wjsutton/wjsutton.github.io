@@ -22,10 +22,11 @@ import { SECTIONS } from '../data/categories';
     position: fixed; z-index: var(--z-rail);
     left: calc(var(--edge) - var(--space-14)); top: 47%; transform: translateY(-50%);
   }
+  /* stylelint-disable-next-line declaration-property-value-allowed-list -- 2px optical gap between nav items */
   .menu ul { display: flex; flex-direction: column; gap: 2px; /* optical nudge between items */ }
   .menu li { position: relative; }
   .menu a {
-    position: relative; display: block; padding: var(--space-8) calc(var(--space-22) + var(--space-8)) var(--space-8) var(--space-14);
+    position: relative; display: block; padding: var(--space-8) var(--space-32) var(--space-8) var(--space-14);
     font-weight: 500; font-size: var(--text-15); letter-spacing: var(--track-caption); text-transform: uppercase;
     line-height: normal; color: var(--muted-stronger); white-space: nowrap;
     text-shadow: 0 1px 12px color-mix(in srgb, var(--fx-shadow) 60%, transparent);
@@ -54,7 +55,7 @@ import { SECTIONS } from '../data/categories';
     .burger {
       position: fixed; z-index: var(--z-burger); top: calc(var(--brand-top) - 10px); right: calc(var(--edge) - 10px);
       display: flex; flex-direction: column; justify-content: center; gap: var(--space-4);
-      width: 44px; height: 44px; /* touch target */ padding: var(--space-12);
+      width: var(--target-touch); height: var(--target-touch); padding: var(--space-12);
     }
     :global(body.scrolled) .burger { top: 6px; }
     .burger span { display: block; height: 1.5px; background: var(--accent); transition: transform var(--dur-fast) ease, opacity var(--dur-fast) ease; }

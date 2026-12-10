@@ -59,7 +59,7 @@ const items = await getItems();
     position: relative;
     height: 100dvh; min-height: 640px;
     overflow: clip; /* not a scroll container, so #hash loads can't scroll it */
-    transition: transform var(--dur-slow) var(--ease-screen), opacity var(--dur-slow) ease;
+    transition: transform var(--dur-slow) var(--ease-swap), opacity var(--dur-slow) ease;
   }
   :global(body.leaving) .screen { transform: translateX(-30%); opacity: 0; }
   .sections { position: absolute; inset: 0; z-index: var(--z-content); }
@@ -101,9 +101,9 @@ const items = await getItems();
   #welcome:global(.intro) .welcome-intro { opacity: 1; visibility: visible; transform: none; }
   .scroll-cue {
     position: absolute; left: 50%; bottom: var(--space-22); transform: translateX(-50%);
-    display: inline-flex; align-items: center; gap: var(--space-8); min-height: 44px; /* touch target */ padding: 0 var(--space-16);
+    display: inline-flex; align-items: center; gap: var(--space-8); min-height: var(--target-touch); padding: 0 var(--space-16);
     color: var(--muted-stronger);
-    animation: cue 2.4s ease-in-out infinite;
+    animation: cue var(--loop-cue) ease-in-out infinite;
     transition: opacity var(--dur-base) ease, visibility var(--dur-base);
   }
   .scroll-cue span { color: var(--accent); }
@@ -125,7 +125,7 @@ const items = await getItems();
     .welcome-hero { position: relative; inset: auto; height: 88dvh; }
     .welcome-intro, #welcome:global(.intro) .welcome-intro {
       position: relative; inset: auto; opacity: 1; visibility: visible; transform: none;
-      padding: var(--layout-48) var(--edge) var(--layout-56); scroll-margin-top: 70px;
+      padding: var(--section-md) var(--edge) var(--section-lg); scroll-margin-top: 70px;
     }
     .welcome-intro::before { background: linear-gradient(180deg, color-mix(in srgb, var(--hud-dark) 55%, transparent), var(--scrim-strong) 30%); }
     .intro-photo { max-width: 300px; max-height: none; }

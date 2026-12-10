@@ -13,3 +13,7 @@ sizzle_reel/**/*.part
 sizzle_reel/**/*.ytdl
 sizzle_reel/sheets/
 sizzle_reel/out/
+
+# Playwright
+test-results/
+playwright-report/
