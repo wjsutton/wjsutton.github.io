@@ -8,11 +8,11 @@ const { welcome = false } = Astro.props;
 ---
 
 <div class="intro">
-  <h2 class="i-h">Hey, I’m Will</h2>
-  <p class="i-sub">I’m an Expert in Analytics who makes data work for you.</p>
-  <p class="i-role">I’m a Senior AI Engineering Consultant at <a href="https://www.theinformationlab.co.uk/">The Information Lab</a> and the 2022 Tableau Iron Viz Champion.</p>
+  <h2 class="t-h1">Hey, I’m Will</h2>
+  <p class="t-lead">I’m an Expert in Analytics who makes data work for you.</p>
+  <p class="i-role">I’m a Senior AI Engineering Consultant at <a class="link-inline" href="https://www.theinformationlab.co.uk/">The Information Lab</a> and the 2022 Tableau Iron Viz Champion.</p>
   <p>I build things people actually use:</p>
-  <ul class="i-list">
+  <ul class="marker-list">
     <li><b>Engaging visualisations</b> that turn raw data into insight and decisions, using Tableau</li>
     <li><b>Engineered data applications</b> that meet real user needs, with SQL, Python, dbt, LangChain and AI</li>
     <li><b>Practical training and tutorials</b> that upskill teams, through in-person sessions, YouTube and blogs</li>
@@ -20,7 +20,7 @@ const { welcome = false } = Astro.props;
   {
     welcome && (
       <p class="i-welcome">
-        <a href="#ai">Welcome to my site and explore my projects below <span aria-hidden="true">↓</span></a>
+        <a class="link-inline link-inline--cta" href="#ai">Welcome to my site and explore my projects below <span aria-hidden="true">↓</span></a>
       </p>
     )
   }
@@ -29,26 +29,10 @@ const { welcome = false } = Astro.props;
 <style>
   .intro { color: var(--muted-stronger); }
   .intro > * + * { margin-top: var(--flow, var(--s0)); }
-  .i-h + * { --flow: var(--s-1); }
-  .i-h { font-size: var(--s2); line-height: 1.1; color: var(--paper); }
-  .i-sub { font-size: var(--s1); line-height: 1.35; color: var(--paper); }
-  .intro p, .i-list { max-width: 58ch; text-wrap: pretty; }
-  .i-list { display: flex; flex-direction: column; gap: var(--s-1); }
-  .i-list li { position: relative; padding-left: 22px; }
-  .i-list li::before {
-    content: ''; position: absolute; left: 0; top: 0.62em; width: 8px; height: 8px;
-    background: var(--accent); clip-path: polygon(0 0, 100% 50%, 0 100%);
-  }
-  .i-list b { font-weight: 500; color: var(--paper); }
-  .i-welcome { --flow: var(--s1); }
-  .i-welcome { line-height: 1.9; }
-  .i-welcome a {
-    color: var(--paper); padding-bottom: 3px;
-    text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 6px;
-    transition: color 0.2s ease;
-  }
-  .i-role a { color: var(--paper); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
-  .i-role a:hover { color: var(--accent); }
-  .i-welcome a span { color: var(--accent); margin-left: 6px; }
-  .i-welcome a:hover { color: var(--accent); }
+  .intro > .t-h1 + * { --flow: var(--s-1); }
+  .intro :is(.t-h1, .t-lead) { color: var(--paper); }
+  .intro p { max-width: 58ch; text-wrap: pretty; }
+  .i-welcome { --flow: var(--s1); line-height: 1.9; } /* roomy line for the wrapped CTA underline */
+  .i-welcome a { padding-bottom: var(--space-4); }
+  .i-welcome a span { color: var(--accent); margin-left: var(--space-8); }
 </style>

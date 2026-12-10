@@ -31,7 +31,9 @@ for (const show of document.querySelectorAll<HTMLElement>('[data-show]')) {
     panels[selected].hidden = true;
     panels[k].hidden = false;
     tiles[selected].removeAttribute('aria-current');
+    tiles[selected].classList.remove('frame--active');
     tiles[k].setAttribute('aria-current', 'true');
+    tiles[k].classList.add('frame--active');
     selected = k;
     if (reduceMotion.matches) return;
 

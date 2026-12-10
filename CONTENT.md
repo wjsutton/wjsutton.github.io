@@ -41,7 +41,7 @@ at build time.
 | `link` | yes | CTA label, e.g. "Open viz", "View repo", "Watch". |
 | `img` | no | Landscape 16:9. Without it, a text placeholder shows the tag and title. |
 | `portrait` | no | 4:5 image used when the main item flips to portrait (narrow or short windows). |
-| `badge` | no | Small label on the image, e.g. "Iron Viz 2022 · Champion". |
+| `badge` | no | Small label on the image, e.g. "Iron Viz 2022 · Champion". Keep it to 24 characters or fewer: it must fit on one line on hub cards and the featured image. |
 | `focus` | no | CSS `object-position` for cropping, e.g. `"30% 20%"`. |
 
 ## Add a portrait image
