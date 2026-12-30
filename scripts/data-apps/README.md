@@ -10,6 +10,7 @@ Tableau Public dashboard can show them in a Web Page object. Each one lives in
 | Marathon mile splits | https://wjsutton.github.io/data-apps/marathon-mile-splits/ | 1200 x 900 |
 | Old Meets Young | https://wjsutton.github.io/data-apps/old-meets-young/ | 1200 x 800 |
 | The Twelve Days Bill | https://wjsutton.github.io/data-apps/twelve-days-bill/ | 1200 x 1200 |
+| Measles came back | https://wjsutton.github.io/data-apps/measles-came-back/ | 1280 x 800 |
 
 ## Add one to Tableau Public
 
@@ -36,4 +37,8 @@ python3 scripts/data-apps/old-meets-young.py path/to/population-by-age-group.csv
 
 # The harness's twelve-days-christmas.csv (PNC Christmas Price Index 2026)
 python3 scripts/data-apps/twelve-days-bill.py path/to/twelve-days-christmas.csv
+
+# The harness's measles-came-back.csv (Our World in Data, CC BY 4.0). The 2023 to 2026 figures
+# are written into story.js, so this script doesn't update them.
+python3 scripts/data-apps/measles-came-back.py path/to/measles-came-back.csv
 ```
