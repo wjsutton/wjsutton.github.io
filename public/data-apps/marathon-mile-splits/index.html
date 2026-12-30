@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" data-app-state="loading">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>USA Track &amp; Field 2012 Olympic Marathon Trial Mile Splits</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Header -->
+      <header class="hdr">
+        <div class="hdr-inner">
+          <span class="hdr-badge" aria-hidden="true">USATF</span>
+          <h1 class="hdr-title">USA Track &amp; Field 2012 Olympic Marathon Trials &mdash; Mile Splits</h1>
+        </div>
+      </header>
+
+      <!-- Headline finding -->
+      <section class="headline" aria-labelledby="headline-text">
+        <p id="headline-text" class="headline-text">Loading the race data&hellip;</p>
+      </section>
+
+      <!-- Context strip -->
+      <section class="context" aria-label="About this race">
+        <div class="context-card">
+          <h2>What&rsquo;s a marathon?</h2>
+          <p>A marathon is a running race over 26.2 miles (42.2 km). The USATF held this trial to pick the USA marathon team for the 2012 Olympics in London.</p>
+        </div>
+        <div class="context-card">
+          <h2>Conditions on the day</h2>
+          <p>The marathon was held on Saturday, January 14, 2012 in Houston, Texas. Temperatures ranged between 15&ndash;17&deg;C with wind around 6.8 mph &mdash; generally ideal conditions for running.</p>
+        </div>
+        <div class="context-card">
+          <h2>Course profile</h2>
+          <p>The course was relatively flat: a one-time 2.2-mile inner loop followed by an eight-mile loop run three times, with one broad u-turn &mdash; a layout suited to fast times.</p>
+        </div>
+      </section>
+
+      <!-- Hero module -->
+      <section class="hero" aria-label="Runner pace detail">
+        <div class="hero-chart-col">
+          <div class="hero-head">
+            <h2 id="hero-title">Pace per mile</h2>
+          </div>
+          <p class="axis-disclosure">Axis starts near the average pace by default, not zero, so mile-to-mile differences are visible &mdash; exact pace is labelled on every bar.</p>
+          <p class="axis-toggle">
+            <label><input type="checkbox" id="zero-axis-toggle" /> Show axis from 0:00</label>
+          </p>
+          <div class="hero-chart" id="hero-chart" role="img" aria-label="Loading pace chart"></div>
+          <p class="hero-fade-note" id="hero-fade-note"></p>
+          <div class="legend" aria-hidden="true">
+            <span class="swatch swatch-fast"></span> Faster than this runner&rsquo;s average pace
+            <span class="swatch swatch-slow"></span> Slower than this runner&rsquo;s average pace
+          </div>
+        </div>
+        <div class="hero-stats-col">
+          <div class="stat-grid" id="stats-card">
+            <div class="stat"><span class="stat-label">Name</span><span class="stat-value" id="stat-name">&ndash;</span></div>
+            <div class="stat"><span class="stat-label">Gender</span><span class="stat-value" id="stat-gender">&ndash;</span></div>
+            <div class="stat"><span class="stat-label">Finishing place</span><span class="stat-value" id="stat-place">&ndash;</span></div>
+            <div class="stat"><span class="stat-label">Finishing time</span><span class="stat-value stat-value-big" id="stat-time">&ndash;</span></div>
+            <div class="stat"><span class="stat-label">Average pace</span><span class="stat-value" id="stat-pace">&ndash;</span></div>
+          </div>
+          <button type="button" id="jump-to-search" class="link-button">Find a different runner &darr;</button>
+        </div>
+      </section>
+
+      <!-- Grid module -->
+      <section class="grid-section" aria-label="Each runner's marathon by mile split">
+        <div class="grid-head">
+          <h2>Each runner&rsquo;s marathon by mile split</h2>
+          <p class="grid-instructions">Hover or tap a block for detail. With a block focused, use arrow keys to move and Enter to pin.</p>
+        </div>
+        <div class="grid-controls">
+          <div class="field">
+            <label for="grid-search">Find a runner</label>
+            <input type="text" id="grid-search" list="runner-list" placeholder="Type a name&hellip;" autocomplete="off" />
+            <datalist id="runner-list"></datalist>
+          </div>
+          <div class="field">
+            <label for="gender-select">Gender</label>
+            <select id="gender-select">
+              <option value="All" selected>All</option>
+              <option value="Male">Men</option>
+              <option value="Female">Women</option>
+            </select>
+          </div>
+        </div>
+        <p class="disclosure" id="gender-disclosure" hidden>Men&rsquo;s and women&rsquo;s trials were separate races with separate rankings &mdash; shown together here, sorted by finishing time only.</p>
+        <p class="grid-feedback" id="grid-feedback" aria-live="polite"></p>
+        <div class="grid-scroll" id="grid-scroll">
+          <table class="grid" id="runner-grid" role="grid" aria-label="Each runner's marathon by mile split">
+            <caption class="sr-only">Each runner's pace for every mile, coloured and marked faster or slower than that runner's own average pace. Loading.</caption>
+            <thead>
+              <tr id="grid-header-row" role="row">
+                <th scope="col" role="columnheader" class="corner">
+                  <span class="legend-chip">
+                    <span class="chip-swatch chip-fast"></span><span class="chip-tick chip-tick-up">&#9650;</span> faster
+                    <span class="chip-swatch chip-slow"></span><span class="chip-tick chip-tick-down">&#9660;</span> slower
+                  </span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="grid-body">
+              <tr role="row"><td class="loading-row" role="gridcell">Loading runners&hellip;</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Detail popup (hover preview / click-pinned) -->
+      <div class="popup" id="popup" hidden>
+        <button type="button" class="popup-close" id="popup-close">
+          <span aria-hidden="true">&times;</span><span class="popup-close-label">Close runner detail</span>
+        </button>
+        <h3 class="popup-name" id="popup-name"></h3>
+        <div class="popup-chart" id="popup-chart"></div>
+      </div>
+
+      <!-- Error state -->
+      <div class="error-state" id="error-state" hidden>
+        <p>Couldn&rsquo;t load the race data.</p>
+        <button type="button" id="retry-button">Retry</button>
+      </div>
+
+      <footer class="ftr">
+        <p>Original analysis and design: Will Sutton. Data: USATF 2012 Olympic Marathon Trials, 297 runners (111 men, 186 women). Remade as a Tableau Data App.</p>
+        <p class="ftr-caveat">Place is numbered separately within each gender, not across the combined field. The final split covers 0.2 miles, not a full mile; its pace is scaled up for comparison with the other miles. 60 runners (26 men, 34 women) did not finish and are shown in a separate section per gender.</p>
+      </footer>
+    </div>
+    <!-- Stands in for the Tableau Extensions API: answers the app's query from data.json. -->
+    <script src="src/tableau-standin.js"></script>
+    <script src="src/app.js"></script>
+  </body>
+</html>
